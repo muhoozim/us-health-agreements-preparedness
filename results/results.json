@@ -715,6 +715,26 @@
       "spar_median": 57
     }
   ],
+  "inform": {
+    "epi_q3": 6.2,
+    "zoon_q3": 7.65,
+    "n_countries": 191,
+    "n_zoon_scored": 147,
+    "n34_top_epi": 22,
+    "n34_top_zoon": 9,
+    "n34_zoon_not_applicable": 6,
+    "group_n_top_epi": 7,
+    "group_top_epi": ["Cameroon", "Democratic Republic of the Congo", "Liberia", "Nigeria", "Sierra Leone", "South Sudan", "Uganda"],
+    "group_not_top_epi": ["Botswana", "Lesotho", "Malawi"],
+    "group_n_top_zoon": 6,
+    "group_top_zoon": ["Cameroon", "Democratic Republic of the Congo", "Liberia", "Nigeria", "Sierra Leone", "Uganda"],
+    "group_n_top_either": 7,
+    "risk_q3": 5.4,
+    "n34_top_risk": 24,
+    "group_n_top_risk": 8,
+    "group_top_risk": ["Cameroon", "Democratic Republic of the Congo", "Liberia", "Malawi", "Nigeria", "Sierra Leone", "South Sudan", "Uganda"],
+    "group_n_high_class": 8
+  },
   "replication": [
     {
       "metric": "Median pledge share (%)",
