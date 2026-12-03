@@ -16,7 +16,6 @@ ghed_panel <- read_csv(file.path(DER, "ghed_panel_2010_2024.csv"), show_col_type
 idx <- read_csv(file.path(DER, "index_universes.csv"), show_col_types = FALSE)
 
 INK <- "#1b1b1b"; INK2 <- "#55534e"; GRID <- "#e6e5e1"; ZONE <- "#f1ede6"; ACCENT <- "#c4552b"
-EPI <- "#1d5f8a"   # outline for the highest global quartile of INFORM epidemic hazard
 
 # ---- Device selection --------------------------------------------------------
 has_ragg <- requireNamespace("ragg", quietly = TRUE)
@@ -67,18 +66,20 @@ short <- function(x) recode(x, "United Republic of Tanzania" = "Tanzania",
 debt_levels <- c("High risk or in debt distress", "Low or moderate risk", "Not rated under LIC-DSF")
 
 # ---- Figure 1: pledge share x SPAR; fill = debt distress, ring = epidemic hazard, area = US funding
-# Debt distress is a graduated single-hue ramp (light to dark red) for the four LIC-DSF ratings;
-# countries not rated under the framework are grey triangles. Explanations of the axes, the
+# Debt distress is a graduated single-hue ramp (light to dark blue) for the four LIC-DSF ratings;
+# countries not rated under the framework are grey triangles. High epidemic hazard is a red border,
+# the one warm accent, so that it stands out. * marks the 2026 Ebola outbreak countries. Explanations of the axes, the
 # rating framework and INFORM sit in the article's figure legend, not in the figure.
 DEBT_LEVELS <- c("Low", "Moderate", "High", "In debt distress", "Not rated")
-DEBT_FILL   <- setNames(c("#fee0d2", "#fc9272", "#de2d26", "#67000d", "#bdbdbd"), DEBT_LEVELS)
+EBOLA_2026  <- c("COD", "UGA")   # named in WHO's PHEIC declaration of 17 May 2026 (Bundibugyo virus disease)
+DEBT_FILL   <- setNames(c("#deebf7", "#9ecae1", "#3182bd", "#08306b", "#bdbdbd"), DEBT_LEVELS)
 DEBT_SHAPE  <- setNames(c(21, 21, 21, 21, 24), DEBT_LEVELS)
-LINE <- "#2b2b2b"
+LINE <- "#2b2b2b"; HAZ <- "#d7191c"; ZONE1 <- "#f3ead9"; ZONE_INK <- "#8a5a12"
 EPI_LAB <- "High epidemic hazard"
 f1 <- s34 %>%
   mutate(debt5 = factor(coalesce(as.character(dsf_overall_risk), "Not rated"), levels = DEBT_LEVELS),
          debt = factor(debt_group, levels = debt_levels),
-         lab = short(country))
+         lab = paste0(short(country), if_else(iso3 %in% EBOLA_2026, "*", "")))
 check(all(!is.na(f1$debt5)) && sum(f1$debt5 %in% c("High", "In debt distress") & f1$screen_group) == 5 &&
         sum(f1$inform_epi_top_quartile & f1$screen_group) == 7,
       "Figure 1: of the 10 shaded-area countries, 5 are filled as high risk or in debt distress and 7 are ringed")
@@ -89,7 +90,6 @@ SIZE_RANGE <- c(2.4, 7.5); SIZE_MAX <- 2100   # US$m; the largest programme is N
 check(all(f1$pledge_share_pct >= X_LIM[1] & f1$pledge_share_pct <= X_LIM[2] &
             f1$spar_2025 >= Y_LIM[1] & f1$spar_2025 <= Y_LIM[2]) && max(f1$us_funding_usd) / 1e6 <= SIZE_MAX,
       "all 34 countries lie inside Figure 1 limits and size scale")
-N_GROUP <- sum(f1$screen_group)
 fig1 <- function(fam, sized = TRUE) {
   pt <- function(sz) sz / .pt                     # font size in points -> ggplot text size
   pts_df <- arrange(f1, desc(us_funding_usd))
@@ -100,20 +100,20 @@ fig1 <- function(fam, sized = TRUE) {
   m <- function(...) { a <- aes(...); if (sized) a$size <- rlang::quo(us_funding_usd / 1e6); a }
   fixed <- if (sized) list() else list(size = 3.2)
   p <- ggplot(f1, aes(pledge_share_pct, spar_2025)) +
-    annotate("rect", xmin = PLEDGE_THRESHOLD, xmax = X_LIM[2], ymin = Y_LIM[1], ymax = SPAR_GLOBAL_MEAN, fill = ZONE) +
+    annotate("rect", xmin = PLEDGE_THRESHOLD, xmax = X_LIM[2], ymin = Y_LIM[1], ymax = SPAR_GLOBAL_MEAN, fill = ZONE1) +
     geom_vline(xintercept = PLEDGE_THRESHOLD, colour = LINE, linewidth = 0.6) +
     geom_hline(yintercept = SPAR_GLOBAL_MEAN, colour = LINE, linewidth = 0.6) +
     annotate("text", x = 0.0108, y = SPAR_GLOBAL_MEAN - 0.8, hjust = 0, vjust = 1, size = pt(8), family = fam,
-             colour = LINE, label = sprintf("SPAR average (%d)", SPAR_GLOBAL_MEAN)) +
-    annotate("text", x = 76, y = 26.2, hjust = 1, vjust = 0, size = pt(8), family = fam, colour = LINE,
-             lineheight = 0.95, label = sprintf("Pledge share ≥10%% and SPAR\nbelow average: %d countries", N_GROUP)) +
+             colour = LINE, fontface = "bold", label = sprintf("SPAR average (%d)", SPAR_GLOBAL_MEAN)) +
+    annotate("text", x = 76, y = 26.2, hjust = 1, vjust = 0, size = pt(8), family = fam, colour = ZONE_INK,
+             fontface = "bold", lineheight = 0.95, label = "Pledge share ≥10%,\nbelow SPAR average") +
     # Epidemic hazard: a thick blue border, set marker by marker so that each country's border is
     # drawn with its own marker (larger markers first), over a white halo that separates it from
     # neighbouring markers. The invisible layer only supplies the legend key.
     do.call(geom_point, c(list(data = ring_df, mapping = m(shape = debt5), fill = NA, colour = "white",
                                stroke = 2.4, show.legend = FALSE), fixed)) +
     do.call(geom_point, c(list(data = pts_df, mapping = m(fill = debt5, shape = debt5),
-                               colour = if_else(pts_df$inform_epi_top_quartile, EPI, INK),
+                               colour = if_else(pts_df$inform_epi_top_quartile, HAZ, INK),
                                stroke = if_else(pts_df$inform_epi_top_quartile, 1.0, 0.3), alpha = 0.92), fixed)) +
     do.call(geom_point, c(list(data = ring_df, mapping = m(shape = debt5, colour = EPI_LAB), fill = NA, alpha = 0,
                                show.legend = c(colour = TRUE, shape = FALSE, size = FALSE, fill = FALSE)), fixed)) +
@@ -129,7 +129,7 @@ fig1 <- function(fam, sized = TRUE) {
     scale_y_continuous(limits = Y_LIM, breaks = seq(30, 80, 10), expand = expansion(mult = 0.01)) +
     scale_fill_manual(values = DEBT_FILL, drop = FALSE, name = "Debt distress rating") +
     scale_shape_manual(values = DEBT_SHAPE, drop = FALSE, name = "Debt distress rating") +
-    scale_colour_manual(values = setNames(EPI, EPI_LAB), name = NULL) +
+    scale_colour_manual(values = setNames(HAZ, EPI_LAB), name = NULL) +
     guides(fill = guide_legend(order = 1, override.aes = list(size = 3.6, stroke = 0.3)),
            shape = guide_legend(order = 1),
            colour = guide_legend(order = 2, override.aes = list(shape = 21, size = 3.6, fill = "white", stroke = 1.0, alpha = 1))) +
@@ -154,7 +154,7 @@ write_csv(f1 %>% transmute(iso3, country, label = lab, pledge_share_pct, pledge_
                            us_funding_usd, debt_rating = as.character(debt5), debt_group, pf_single_n, screen_group,
                            screen_group_dep20, inform_epi_hazard, inform_epi_top_quartile, inform_zoonoses,
                            inform_zoon_top_quartile, inform_epidemic_risk, inform_risk_class,
-                           pheic_2026 = iso3 %in% c("UGA", "COD")),
+                           pheic_2026 = iso3 %in% EBOLA_2026),
           file.path(OUT_T, "Figure1_data.csv"), na = "")
 
 # ---- eFigure 2: the same screen with the two external indices ------------------
@@ -170,7 +170,7 @@ check(sum(!is.na(ef1$score)) == 59, "eFigure 2 draws 34 + 25 points")
 efig1 <- function(fam) {
   refs <- ef1 %>% distinct(panel, ref)
   ggplot(ef1, aes(pledge_share_pct, score)) +
-    geom_rect(data = refs, aes(xmin = PLEDGE_THRESHOLD, xmax = 80, ymin = 15, ymax = ref), inherit.aes = FALSE, fill = ZONE) +
+    geom_rect(data = refs, aes(xmin = PLEDGE_THRESHOLD, xmax = 80, ymin = 15, ymax = ref), inherit.aes = FALSE, fill = ZONE1) +
     geom_hline(data = refs, aes(yintercept = ref), colour = INK2, linewidth = 0.3, linetype = "22") +
     geom_vline(xintercept = PLEDGE_THRESHOLD, colour = INK2, linewidth = 0.3, linetype = "22") +
     geom_point(data = arrange(ef1, desc(us_funding_usd)), aes(size = us_funding_usd / 1e6, fill = debt5, shape = debt5),

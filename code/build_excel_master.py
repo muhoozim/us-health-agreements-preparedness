@@ -77,7 +77,7 @@ def write_df(ws, df, start_row=1, widths=None, number_formats=None):
 ws = wb.active; ws.title = "README"
 lines = [
     ("Master dataset: US bilateral health agreements, domestic health spending, preparedness, debt and grants", TITLE),
-    ("Companion to: Muhoozi M, Swahn MH. Fixed spending targets and outbreak preparedness in US bilateral health agreements (BMJ Analysis). Release v1.0.0, 24 Nov 2026.", BODY),
+    ("Companion to: Muhoozi M, Swahn MH. Fixed spending targets and outbreak preparedness in US bilateral health agreements (BMJ Analysis). Release v1.2.0, 3 Dec 2026.", BODY),
     ("", BODY),
     ("What this workbook is", BOLD),
     ("The analysis-ready master data, one row per country, assembled by code/1_build_dataset.R from the raw source files and the curated inputs in data/curated/. Values are exports, not formulas; the formula version of the main results is Analysis_workbook_v5.xlsx.", BODY),
@@ -106,7 +106,7 @@ lines = [
     ("3. Pandemic Fund round 3 amounts are not in the 2024 PDFs; they were transcribed from the Pandemic Fund third-call brief (Feb 2026).", BODY),
     ("", BODY),
     ("Suggested citation", BOLD),
-    ("Muhoozi M, Swahn MH. Master dataset (release v1.1.0) for 'Fixed spending targets and outbreak preparedness in US bilateral health agreements'. Virginia Commonwealth University; 3 Dec 2026.", BODY),
+    ("Muhoozi M, Swahn MH. Master dataset (release v1.2.0) for 'Fixed spending targets and outbreak preparedness in US bilateral health agreements'. Virginia Commonwealth University; 3 Dec 2026.", BODY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     c = ws.cell(row=i, column=1, value=t); c.font = f

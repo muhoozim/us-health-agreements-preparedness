@@ -242,6 +242,8 @@ inform <- inform %>%
             inform_vectorborne = num_or_na(Vectorborne),
             inform_p2p = num_or_na(P2P),
             inform_water_food = num_or_na(`Waterborne - Foodborne`),
+            inform_vulnerability = num_or_na(VULNERABILITY),
+            inform_lack_coping = num_or_na(`LACK OF COPING CAPACITY`),
             inform_epidemic_risk = num_or_na(`EPIDEMIC INFORM RISK`),
             inform_risk_class = `EPIDEMIC RISK CLASS`)
 check(nrow(inform) == 191 && !any(is.na(inform$inform_epi_hazard)),

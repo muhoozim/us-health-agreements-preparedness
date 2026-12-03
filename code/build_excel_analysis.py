@@ -41,7 +41,7 @@ wb = Workbook()
 ws = wb.active; ws.title = "README"
 txt = [
     ("Analysis workbook - Excel replication of the main R results", TITLE),
-    ("Fixed spending targets and outbreak preparedness in US bilateral health agreements (BMJ Analysis; release v1.1.0). The pledge share is called exposure in column names.", BLACK),
+    ("Fixed spending targets and outbreak preparedness in US bilateral health agreements (BMJ Analysis; release v1.2.0). The pledge share is called exposure in column names.", BLACK),
     ("", BLACK),
     ("Colour legend", BOLD),
     ("Blue text = hard-coded inputs (source data or assumptions). Black text = formulas. Green text = links to another sheet. Yellow fill = key assumptions you can change.", BLACK),

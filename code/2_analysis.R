@@ -369,6 +369,8 @@ inform_tab <- s34 %>% arrange(desc(pledge_share_pct)) %>%
             `INFORM vector-borne (0-10)` = inform_vectorborne,
             `INFORM person-to-person (0-10)` = inform_p2p,
             `INFORM water- and foodborne (0-10)` = inform_water_food,
+            `INFORM vulnerability (0-10)` = inform_vulnerability,
+            `INFORM lack of coping capacity (0-10)` = inform_lack_coping,
             `INFORM epidemic risk (0-10)` = inform_epidemic_risk,
             `INFORM epidemic risk class` = inform_risk_class)
 write_out(inform_tab, "eTable_inform_epidemic_hazard")
