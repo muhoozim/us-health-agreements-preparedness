@@ -219,6 +219,42 @@ ahs <- ahs_long %>% select(iso3, var, year, score) %>%
 check(nrow(ahs) == 54, "AHS 2026 covers 54 countries")
 AHS_MEDIAN_2026 <- median(ahs$ahs_overall_2026)
 
+# ---- 6b. INFORM Epidemic Risk Index 2020 (JRC; 191 countries) ---------------
+# Epidemic hazard and exposure is the INFORM dimension specific to epidemics
+# (zoonoses, vector-borne, person-to-person, water- and foodborne). The zoonoses
+# component covers exposure to Crimean-Congo haemorrhagic fever, Ebola, Lassa
+# and Marburg viruses and is not applicable ("x") where none occurs (the
+# Americas and some island states). These scores are used only to flag
+# countries; the top quartile is computed in INFORM's own population.
+inform_raw <- suppressMessages(read_excel(
+  raw_file("inform", "^INFORM Epidemic Risk 2020.*\\.xlsx$"),
+  sheet = "INFORM Epi 2020 (a-z)", col_names = FALSE, col_types = "text"))
+hdr_row <- which(inform_raw[[1]] == "COUNTRY")[1]            # header row; the next row holds units
+inform_hdr <- as.character(unlist(inform_raw[hdr_row, ]))
+inform <- as.data.frame(inform_raw[-seq_len(hdr_row + 1), ], stringsAsFactors = FALSE)
+names(inform) <- make.unique(ifelse(is.na(inform_hdr), "blank", inform_hdr))
+num_or_na <- function(x) suppressWarnings(as.numeric(ifelse(x %in% c("x", ""), NA, x)))
+inform <- inform %>%
+  filter(!is.na(ISO3), nchar(ISO3) == 3) %>%
+  transmute(iso3 = ISO3, inform_country = COUNTRY,
+            inform_epi_hazard = num_or_na(`HAZARD & EXPOSURE (Hazard-dependent)`),
+            inform_zoonoses = num_or_na(Zoonoses),
+            inform_vectorborne = num_or_na(Vectorborne),
+            inform_p2p = num_or_na(P2P),
+            inform_water_food = num_or_na(`Waterborne - Foodborne`),
+            inform_epidemic_risk = num_or_na(`EPIDEMIC INFORM RISK`),
+            inform_risk_class = `EPIDEMIC RISK CLASS`)
+check(nrow(inform) == 191 && !any(is.na(inform$inform_epi_hazard)),
+      "INFORM Epidemic Risk 2020 covers 191 countries with an epidemic hazard score")
+INFORM_EPI_Q3 <- unname(quantile(inform$inform_epi_hazard, 0.75))
+INFORM_ZOON_Q3 <- unname(quantile(inform$inform_zoonoses, 0.75, na.rm = TRUE))
+inform <- inform %>%
+  mutate(inform_epi_top_quartile = inform_epi_hazard >= INFORM_EPI_Q3,
+         inform_zoon_top_quartile = coalesce(inform_zoonoses >= INFORM_ZOON_Q3, FALSE))
+check(isTRUE(all.equal(INFORM_EPI_Q3, 6.2)) && isTRUE(all.equal(INFORM_ZOON_Q3, 7.65)),
+      "INFORM top-quartile cut-offs are 6.2 (epidemic hazard) and 7.65 (zoonoses)")
+write_csv(inform, file.path(DER, "inform_epidemic_2020.csv"), na = "")
+
 # Index populations for the agreement-status comparison (supplement)
 index_universe <- bind_rows(
   ghs21 %>% transmute(iso3, index = "GHS 2021", score = overall),
@@ -331,6 +367,7 @@ master <- ghed_country %>%
   left_join(spar, by = "iso3") %>%
   left_join(ghs %>% select(-ghs_country), by = "iso3") %>%
   left_join(ahs, by = "iso3") %>%
+  left_join(inform %>% select(-inform_country), by = "iso3") %>%
   left_join(dsf, by = "iso3") %>%
   left_join(gdd, by = "iso3") %>%
   left_join(debt, by = "iso3") %>%
@@ -345,6 +382,8 @@ master <- ghed_country %>%
                                pf_named_multi_regional_n > 0 ~ "Named in multi-country or regional award only",
                                TRUE ~ "Not named in any award"))
 check(all(kff$iso3 %in% master$iso3), "all 36 agreements join to GHED")
+check(all(!is.na(master$inform_epi_hazard[master$split_published])),
+      "all 34 signatories have an INFORM epidemic hazard score")
 
 # ---- 11. Derived variables -----------------------------------------------------
 # pledge_share_pct: average annual partner commitment over the documented term
@@ -380,7 +419,9 @@ check(sum(master$split_published) == 34 && sum(!is.na(master$pledge_share_pct)) 
       "34 pledge shares computed")
 write_csv(master, file.path(DER, "master_country_dataset.csv"), na = "")
 REF <- list(GHS_MEDIAN_2021 = GHS_MEDIAN_2021, AHS_MEDIAN_2026 = AHS_MEDIAN_2026,
-            n_ghs = nrow(ghs21), n_ahs = nrow(ahs))
+            n_ghs = nrow(ghs21), n_ahs = nrow(ahs),
+            INFORM_EPI_Q3 = INFORM_EPI_Q3, INFORM_ZOON_Q3 = INFORM_ZOON_Q3,
+            n_inform = nrow(inform), n_inform_zoon = sum(!is.na(inform$inform_zoonoses)))
 write_csv(tibble(name = names(REF), value = unlist(REF)), file.path(DER, "reference_values.csv"))
 log_line("1 build dataset: done;", nrow(master), "countries;", sum(master$mou_signed), "agreements;",
          sum(master$split_published), "with both components")

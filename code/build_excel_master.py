@@ -43,7 +43,8 @@ sig = sig.sort_values(["split_published", "pledge_share_pct"], ascending=[False,
 key_cols = ["iso3", "country", "kff_region", "split_published", "agreement_date", "term_years", "evidence_status",
             "us_funding_usd", "coinvest_usd", "coinvest_share_pct", "coinvest_annual_usd", "partner_currency_documented",
             "pop_2023_thousands", "gghed_usd_m_2023", "gghed_gge_2023", "ext_che_2023", "pledge_share_pct", "pledge_share_5yr_pct",
-            "spar_2025", "ghs_overall_2021", "ahs_overall_2026", "quadrant", "screen_group",
+            "spar_2025", "ghs_overall_2021", "ahs_overall_2026", "inform_epi_hazard", "inform_epi_top_quartile",
+            "inform_zoonoses", "inform_zoon_top_quartile", "quadrant", "screen_group",
             "gghed_usd_cagr_2015_23", "gghed_real_lcu_cagr_2015_23", "max_1y_depreciation_pct", "max_3y_depreciation_pct",
             "pledge_dep20_pct", "screen_group_dep20", "dsf_overall_risk", "dsf_publication", "gdd_gov_debt_gdp",
             "wb_debt_service_gni", "wb_interest_revenue", "hwf_dnm_per10k", "hwf_below_sdg_threshold",
@@ -105,7 +106,7 @@ lines = [
     ("3. Pandemic Fund round 3 amounts are not in the 2024 PDFs; they were transcribed from the Pandemic Fund third-call brief (Feb 2026).", BODY),
     ("", BODY),
     ("Suggested citation", BOLD),
-    ("Muhoozi M, Swahn MH. Master dataset (release v1.0.0) for 'Fixed spending targets and outbreak preparedness in US bilateral health agreements'. Virginia Commonwealth University; 24 Nov 2026.", BODY),
+    ("Muhoozi M, Swahn MH. Master dataset (release v1.1.0) for 'Fixed spending targets and outbreak preparedness in US bilateral health agreements'. Virginia Commonwealth University; 3 Dec 2026.", BODY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     c = ws.cell(row=i, column=1, value=t); c.font = f

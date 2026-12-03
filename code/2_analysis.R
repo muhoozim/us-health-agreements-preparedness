@@ -355,6 +355,46 @@ profile <- s34 %>% arrange(desc(pledge_share_pct)) %>%
             `Pandemic Fund` = pf_status, `Type` = quadrant)
 write_out(profile, "eTable_country_profiles")
 
+# ---- L2. Epidemic hazard (INFORM Epidemic Risk Index 2020) -----------------
+# Descriptive flag only: top global quartile of the INFORM epidemic hazard and
+# exposure score (191 countries) and of its zoonoses component (147 countries
+# with a score). No model uses these scores.
+inform_tab <- s34 %>% arrange(desc(pledge_share_pct)) %>%
+  transmute(iso3, Country = country, `Type` = quadrant, `Pledge share (%)` = pledge_share_pct,
+            `SPAR 2025` = spar_2025,
+            `INFORM epidemic hazard and exposure (0-10)` = inform_epi_hazard,
+            `Top global quartile (epidemic hazard)` = inform_epi_top_quartile,
+            `INFORM zoonoses (0-10)` = inform_zoonoses,
+            `Top global quartile (zoonoses)` = inform_zoon_top_quartile,
+            `INFORM vector-borne (0-10)` = inform_vectorborne,
+            `INFORM person-to-person (0-10)` = inform_p2p,
+            `INFORM water- and foodborne (0-10)` = inform_water_food,
+            `INFORM epidemic risk (0-10)` = inform_epidemic_risk,
+            `INFORM epidemic risk class` = inform_risk_class)
+write_out(inform_tab, "eTable_inform_epidemic_hazard")
+R$inform <- list(
+  epi_q3 = REF$INFORM_EPI_Q3, zoon_q3 = REF$INFORM_ZOON_Q3,
+  n_countries = REF$n_inform, n_zoon_scored = REF$n_inform_zoon,
+  n34_top_epi = sum(s34$inform_epi_top_quartile), n34_top_zoon = sum(s34$inform_zoon_top_quartile),
+  n34_zoon_not_applicable = sum(is.na(s34$inform_zoonoses)),
+  group_n_top_epi = sum(grp$inform_epi_top_quartile),
+  group_top_epi = names_of(filter(grp, inform_epi_top_quartile)),
+  group_not_top_epi = names_of(filter(grp, !inform_epi_top_quartile)),
+  group_n_top_zoon = sum(grp$inform_zoon_top_quartile),
+  group_top_zoon = names_of(filter(grp, inform_zoon_top_quartile)),
+  group_n_top_either = sum(grp$inform_epi_top_quartile | grp$inform_zoon_top_quartile))
+# Overall INFORM epidemic risk combines hazard and exposure with vulnerability and lack of coping
+# capacity. Coping capacity includes the average SPAR score, so the overall score is reported for
+# reference (eTable 13) and is not used to classify countries.
+inform_all <- read_csv(file.path(DER, "inform_epidemic_2020.csv"), show_col_types = FALSE)
+R$inform$risk_q3 <- unname(quantile(inform_all$inform_epidemic_risk, .75, na.rm = TRUE))
+R$inform$n34_top_risk <- sum(s34$inform_epidemic_risk >= R$inform$risk_q3, na.rm = TRUE)
+R$inform$group_n_top_risk <- sum(grp$inform_epidemic_risk >= R$inform$risk_q3, na.rm = TRUE)
+R$inform$group_top_risk <- names_of(filter(grp, inform_epidemic_risk >= R$inform$risk_q3))
+R$inform$group_n_high_class <- sum(grp$inform_risk_class %in% c("High", "Very High"))
+check(R$inform$group_n_top_epi == 7 && R$inform$group_n_top_zoon == 6,
+      "INFORM flags: 7 of the 10 in the top epidemic-hazard quartile, 6 in the top zoonoses quartile")
+
 # ---- M. Replication of version 4 ----------------------------------------------
 v4 <- tribble(~metric, ~v4_value, ~v5_rule_v4, ~v5_primary,
   "Median pledge share (%)", 6.76, median(s34$pledge_share_5yr_pct), R$pledge$median,
