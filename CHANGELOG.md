@@ -1,12 +1,18 @@
 # Changelog
 
+## 1.2.0 (3 December 2026)
+
+- Figure 1: debt distress is now a graduated blue scale (low to in debt distress) and high epidemic hazard a red border, so that hazard stands out; the shaded area has a short bold label and the SPAR average label is bold; an asterisk marks the Democratic Republic of the Congo and Uganda, named in WHO's Ebola emergency declaration of 17 May 2026. eFigure 2 uses the same colours and shading.
+- The INFORM extract adds the vulnerability and lack of coping capacity dimensions (`inform_vulnerability`, `inform_lack_coping`); eTable 13 lists all three dimensions and the overall score for the 34 countries. The classification still uses the epidemic-specific hazard and exposure score only.
+- No estimate or number in the article changes.
+
 ## 1.1.0 (3 December 2026)
 
 Accompanies the revised article ("BMJ_Analysis_manuscript Swahn edits Dec 3_MM").
 
 - Adds epidemic hazard from the INFORM Epidemic Risk Index 2020, version 0.4.1 (European Commission Joint Research Centre). `1_build_dataset.R` reads the workbook from `data/raw/inform/`, keeps the hazard-and-exposure dimension and its four components, and flags countries in the highest global quartile (6.2 or more across 191 countries; 7.65 or more for zoonoses across the 147 countries scored).
-- Figure 1 outlines in blue the signatories with high epidemic hazard. Seven of the ten countries with large commitments and below-average preparedness are outlined; six are in the highest quartile for zoonoses.
-- Figure 1 is redrawn for clarity: the debt distress rating is a graduated red scale from low to in debt distress, countries not rated are grey triangles, high epidemic hazard is a blue border, markers have a minimum size so that small programmes stay legible, ticks read as percentages and the SPAR average line is heavier. Footnote symbols and the currency arrows are removed; the article text carries those facts. eFigure 2 uses the same encoding.
+- Figure 1 outlines the signatories with high epidemic hazard. Seven of the ten countries with large commitments and below-average preparedness are outlined; six are in the highest quartile for zoonoses.
+- Figure 1 is redrawn for clarity: the debt distress rating is a graduated scale from low to in debt distress, countries not rated are grey triangles, high epidemic hazard is a coloured border, markers have a minimum size so that small programmes stay legible, ticks read as percentages and the SPAR average line is heavier. Footnote symbols and the currency arrows are removed; the article text carries those facts. eFigure 2 uses the same encoding.
 - The overall INFORM epidemic risk score is reported for reference in eTable 13 and `results.json` but is not used to classify countries, because its lack-of-coping-capacity dimension includes the SPAR average.
 - New eTable 13 (`results/tables/eTable_inform_epidemic_hazard.csv`) lists the INFORM scores for the 34 countries.
 - `data/paper_numbers.csv` adds six computed numbers and one published figure (Koua et al 2023) and drops the Figure 1 legend entry for the currency arrows, which the figure no longer shows; the run now checks 62 computed numbers. Phrases follow the revised wording and reference numbers.

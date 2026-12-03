@@ -4,7 +4,7 @@ Code and data for:
 
 > Muhoozi M, Swahn MH. Fixed spending targets and outbreak preparedness in US bilateral health agreements. *BMJ* (Analysis), submitted 2026.
 
-Release **v1.1.0** (3 December 2026). Everything here uses public data. Changes since v1.0.0 are listed in `CHANGELOG.md`.
+Release **v1.2.0** (3 December 2026). Everything here uses public data. Changes since v1.0.0 are listed in `CHANGELOG.md`.
 
 ## What the study does
 
@@ -86,7 +86,7 @@ results/             tables, figures, results.json, checks and Excel workbooks
 
 - **Pledge share**: the partner government's commitment divided by the length of its agreement (five years, or three for Bolivia, Botswana, Panama and South Sudan), as a percentage of its domestic government health spending in 2023.
 - **Self-reported preparedness**: the 2025 score each government reports to WHO under the International Health Regulations (SPAR, 0 to 100). The 2025 global average is 63.
-- **High epidemic hazard**: a score of 6.2 or more out of 10 for epidemic hazard and exposure in the INFORM Epidemic Risk Index 2020, the highest quartile of its 191 countries. Figure 1 outlines these countries in blue. The score is the hazard-and-exposure dimension of the index and measures exposure to zoonotic, vector-borne, person-to-person, and water- and foodborne diseases, not current outbreaks. The index's overall epidemic risk score also includes vulnerability and lack of coping capacity; coping capacity includes the SPAR average, so the overall score is reported for reference only (eTable 13).
+- **High epidemic hazard**: a score of 6.2 or more out of 10 for epidemic hazard and exposure in the INFORM Epidemic Risk Index 2020, the highest quartile of its 191 countries. Figure 1 outlines these countries in red. The score is the hazard-and-exposure dimension of the index and measures exposure to zoonotic, vector-borne, person-to-person, and water- and foodborne diseases, not current outbreaks. The index's overall epidemic risk score also includes vulnerability and lack of coping capacity; coping capacity includes the SPAR average, so the overall score and the vulnerability and coping-capacity scores are reported for reference only (eTable 13).
 - **The group of ten**: countries with a pledge share of 10% or more and a SPAR score below 63. The cut-offs sort countries; they are not tipping points, and the supplement shows the results at other cut-offs and with two external preparedness indices.
 
 ## Data sources
