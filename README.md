@@ -4,11 +4,11 @@ Code and data for:
 
 > Muhoozi M, Swahn MH. Fixed spending targets and outbreak preparedness in US bilateral health agreements. *BMJ* (Analysis), submitted 2026.
 
-Release **v1.0.0** (24 November 2026). Everything here uses public data.
+Release **v1.1.0** (3 December 2026). Everything here uses public data. Changes since v1.0.0 are listed in `CHANGELOG.md`.
 
 ## What the study does
 
-By October 2026, 36 countries had signed bilateral health agreements with the United States. The agreements ask partner governments to raise their own health spending on fixed schedules, and some allow the United States to reduce its funding if a target is missed. We compared each government's average annual commitment with its own health spending (the **pledge share**), and asked whether countries with large commitments also report weaker outbreak preparedness or carry more debt.
+By October 2026, 36 countries had signed bilateral health agreements with the United States. The agreements ask partner governments to raise their own health spending on fixed schedules, and some allow the United States to reduce its funding if a target is missed. We compared each government's average annual commitment with its own health spending (the **pledge share**), and asked whether countries with large commitments also report weaker outbreak preparedness, carry more debt or face higher epidemic hazard.
 
 ## Reproduce the results in three steps
 
@@ -34,7 +34,7 @@ Rscript run_all.R
 It takes under a minute and needs no downloads. It rewrites everything in `results/` and ends by checking every number in the article that the analysis produces. The last lines should read:
 
 ```
-4 check paper numbers: 57 of 57 computed numbers reproduced; 4 numbers come from other publications
+4 check paper numbers: 62 of 62 computed numbers reproduced; 5 numbers come from other publications
 Done. Results are in .../results
 ```
 
@@ -61,6 +61,7 @@ All paths are relative to the folder, so it runs wherever you put it, on Windows
 | eTable 10 (Pandemic Fund) | `results/tables/eTable_pandemic_fund.csv` |
 | eTable 11 (signatories and other countries) | `results/tables/eTable_signatories_vs_other_lmic.csv` |
 | eTable 12 (agreement clauses) | `data/curated/agreement_clauses_reviewed.csv` |
+| eTable 13 (epidemic hazard, INFORM) | `results/tables/eTable_inform_epidemic_hazard.csv` |
 | eFigure 6 (country profiles) | `results/figures/eFigure6_country_profiles.*` |
 | Excel versions of the data and of the main calculations | `results/Master_dataset.xlsx`, `results/Analysis_workbook.xlsx` |
 
@@ -85,6 +86,7 @@ results/             tables, figures, results.json, checks and Excel workbooks
 
 - **Pledge share**: the partner government's commitment divided by the length of its agreement (five years, or three for Bolivia, Botswana, Panama and South Sudan), as a percentage of its domestic government health spending in 2023.
 - **Self-reported preparedness**: the 2025 score each government reports to WHO under the International Health Regulations (SPAR, 0 to 100). The 2025 global average is 63.
+- **High epidemic hazard**: a score of 6.2 or more out of 10 for epidemic hazard and exposure in the INFORM Epidemic Risk Index 2020, the highest quartile of its 191 countries. Figure 1 outlines these countries in blue. The score is the hazard-and-exposure dimension of the index and measures exposure to zoonotic, vector-borne, person-to-person, and water- and foodborne diseases, not current outbreaks. The index's overall epidemic risk score also includes vulnerability and lack of coping capacity; coping capacity includes the SPAR average, so the overall score is reported for reference only (eTable 13).
 - **The group of ten**: countries with a pledge share of 10% or more and a SPAR score below 63. The cut-offs sort countries; they are not tipping points, and the supplement shows the results at other cut-offs and with two external preparedness indices.
 
 ## Data sources
@@ -100,6 +102,7 @@ All sources are public. The table gives the version used and where to find it.
 | Self-reported preparedness (SPAR) | World Health Organization | 2025 reporting cycle | [e-SPAR scores by capacity](https://extranet.who.int/e-spar/Home/CapacityScoreDetails) |
 | Global Health Security Index | Nuclear Threat Initiative and Johns Hopkins Center for Health Security | 2021 | [GHS Index data](https://ghsindex.org/global/data/) |
 | Africa Health Security Index | Nuclear Threat Initiative and partners | 2026 | [AHS Index](https://ghsindex.org/africa/) |
+| Epidemic hazard and exposure | European Commission Joint Research Centre | INFORM Epidemic Risk Index 2020, version 0.4.1 | [INFORM Epidemic Risk](https://drmkc.jrc.ec.europa.eu/inform-index/INFORM-Risk/INFORM-Epidemic-Risk-Index) |
 | Debt distress ratings | IMF and World Bank | List of LIC debt sustainability analyses, 2026 | [IMF list](https://www.imf.org/external/Pubs/ft/dsa/DSAlist.pdf) |
 | Government debt | International Monetary Fund | Global Debt Database | [IMF GDD](https://data.imf.org/en/datasets/IMF.FAD:GDD) |
 | Debt service and external debt ratios | World Bank | World Development Indicators API, pulled 23 Nov 2026 | [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (values in `data/curated/worldbank_debt_api_2026-11-23.csv`) |
@@ -112,7 +115,7 @@ All sources are public. The table gives the version used and where to find it.
 
 ## Rebuilding the analysis-ready data from the original downloads (optional)
 
-`run_all.R` starts from `data/analysis/`, which the authors built from the downloads below. To rebuild those files yourself, download the 15 files listed here, put each in the `data/raw/` subfolder shown (keep the file names), and run:
+`run_all.R` starts from `data/analysis/`, which the authors built from the downloads below. To rebuild those files yourself, download the 16 files listed here, put each in the `data/raw/` subfolder shown (keep the file names), and run:
 
 ```sh
 Rscript run_all.R --rebuild-data
@@ -125,6 +128,7 @@ Rscript run_all.R --rebuild-data
 | `data/raw/who_spar/` | `IHRScoreperCapacity_<date>.xlsx` | [WHO e-SPAR](https://extranet.who.int/e-spar/Home/CapacityScoreDetails): export scores by capacity |
 | `data/raw/ghs_ahs/` | `health-security-ghs-full-<date>.csv` | [GHS Index data](https://ghsindex.org/global/data/) |
 | `data/raw/ghs_ahs/` | `2026-AHS-Index-workbook_FINAL.xlsx` | [AHS Index](https://ghsindex.org/africa/) |
+| `data/raw/inform/` | `INFORM Epidemic Risk 2020 v.041.xlsx` | [INFORM Epidemic Risk Index](https://drmkc.jrc.ec.europa.eu/inform-index/INFORM-Risk/INFORM-Epidemic-Risk-Index): download the 2020 results workbook |
 | `data/raw/debt/` | `LIC_DSF_Debt_Sustainability_with_metadata(LIC_DSF).csv` (country, external risk, overall risk, publication date) | [IMF list of LIC debt sustainability analyses](https://www.imf.org/external/Pubs/ft/dsa/DSAlist.pdf) |
 | `data/raw/debt/` | `dataset_<date>_..._IMF.FAD_GDD_2.0.0.csv` | [IMF Global Debt Database](https://data.imf.org/en/datasets/IMF.FAD:GDD): export the dataset as CSV |
 
@@ -132,7 +136,7 @@ These files are not stored here because their publishers' terms differ. When the
 
 ## Built-in checks
 
-The code stops with a message if any of 29 checks fails. For example: 36 unique agreements with terms of three or five years; KFF amounts in the ledger equal the KFF files; WHO's global SPAR average equals 63; 195 countries in the Global Health Security Index and 54 in the Africa index; Pandemic Fund round totals equal the published totals; all 34 countries are drawn in Figure 1. It then checks the 57 numbers in `data/paper_numbers.csv` against the results.
+The code stops with a message if any of 34 checks fails. For example: 36 unique agreements with terms of three or five years; KFF amounts in the ledger equal the KFF files; WHO's global SPAR average equals 63; 195 countries in the Global Health Security Index and 54 in the Africa index; 191 countries in INFORM, with upper-quartile cut-offs of 6.2 for epidemic hazard and 7.65 for zoonoses; Pandemic Fund round totals equal the published totals; all 34 countries are drawn in Figure 1. It then checks the 62 computed numbers in `data/paper_numbers.csv` against the results.
 
 ## Excel versions (optional)
 
