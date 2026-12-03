@@ -14,10 +14,10 @@ P12,How large are the commitments?,-17.7%,17.7,R$pledge$q3,1,
 P13,How large are the commitments?,All 12 countries with pledge shares of at least 10%,12,R$pledge$n_ge10,0,
 P14,How large are the commitments?,the highest pledge share was 3.5% in Tajikistan,3.5,R$pledge$max_non_africa,1,
 P15,How large are the commitments?,Uganda's average pledge share was 24.1%,24.1,R$uganda$mean_pct_2023,1,
-P16,How large are the commitments?,its scheduled increase in 2030 alone equaled 45.2%,45.2,R$uganda$y2030_pct_2023,1,
+P16,How large are the commitments?,its scheduled increase in 2030 alone equalled 45.2%,45.2,R$uganda$y2030_pct_2023,1,
 P17,Where do large commitments meet weaker preparedness?,Twenty six of the 34 countries reported scores below,26,R$preparedness$n_below_63,0,
 P18,Where do large commitments meet weaker preparedness?,the 2025 global average of 63,63,R$preparedness$spar_global_mean,0,
-P19,Where do large commitments meet weaker preparedness?,Spearman's rho=0.04,0.04,R$cor$pledge_spar$rho,2,
+P19,Where do large commitments meet weaker preparedness?,Spearman's ρ=0.04,0.04,R$cor$pledge_spar$rho,2,
 P20,Where do large commitments meet weaker preparedness?,95% confidence interval -0.35,-0.35,R$cor$pledge_spar$lo,2,
 P21,Where do large commitments meet weaker preparedness?,to 0.40,0.4,R$cor$pledge_spar$hi,2,
 P22,Where do large commitments meet weaker preparedness?,Ten countries had pledge shares of at least 10% and SPAR scores below the global average,10,R$group$n,0,
@@ -31,7 +31,7 @@ P29,"Debt, exchange rates and falling US support add pressure",13 were either at
 P30,"Debt, exchange rates and falling US support add pressure",five were at high risk of debt distress or already in distress,5,R$group$n_high_or_distress,0,
 P31,"Debt, exchange rates and falling US support add pressure",13 of the 34 signatory countries experienced a depreciation of at least 20%,13,R$currency$n_dep3y_ge20,0,
 P32,"Debt, exchange rates and falling US support add pressure",would increase the domestic budget share ... by 25%,25,100 * (1 / (1 - 0.20) - 1),0,Arithmetic
-P33,"Debt, exchange rates and falling US support add pressure","Burundi, Cote d'Ivoire and Niger would join the group",3,length(R$currency$dep20_new),0,
+P33,"Debt, exchange rates and falling US support add pressure","Burundi, Côte d'Ivoire and Niger would join the group",3,length(R$currency$dep20_new),0,
 P34,"Debt, exchange rates and falling US support add pressure",Across the 16 five-year agreements with published budgets by area,16,R$us_functions$n_countries - 1,0,
 P35,"Debt, exchange rates and falling US support add pressure",falls from US$883m in 2026,883,R$us_functions$excl_bwa_2026_usd_m,0,
 P36,"Debt, exchange rates and falling US support add pressure",to US$298m in 2030,298,R$us_functions$excl_bwa_2030_usd_m,0,
@@ -42,10 +42,10 @@ P40,"Debt, exchange rates and falling US support add pressure","In Malawi, the p
 P41,Preparedness grants reach some signatories,17 of the 34 signatories received single-country awards,17,R$pandemic_fund$n_single,0,
 P42,Preparedness grants reach some signatories,totalling US$383m,383,R$pandemic_fund$single_total_usd_m,0,
 P43,Preparedness grants reach some signatories,Five of the ten countries ... did not receive a single-country award,5,R$group$n_no_single,0,
-P44,Preparedness grants reach some signatories,among 15 countries invited to a targeted funding call,15,,0,Pandemic Fund fourth call guidance note (reference 15)
-P45,Why fixed schedules matter in an outbreak,a 1% deviation ... was associated with a 0.61% deviation,0.61,,2,Liang and Tussing 2019 (reference 16)
+P44,Preparedness grants reach some signatories,among 15 countries invited to a targeted funding call,15,,0,Pandemic Fund fourth call guidance note (reference 21)
+P45,Why fixed schedules matter in an outbreak,a 1% deviation ... was associated with a 0.61% deviation,0.61,,2,Liang and Tussing 2019 (reference 22)
 P46,Why fixed schedules matter in an outbreak,schedules an additional US$217m above the 2025 level by 2030,217,R$uganda$y2030_usd_m,0,
-P47,Why fixed schedules matter in an outbreak,the Pandemic Fund made up to US$220.6m available,220.6,,1,"Pandemic Fund board statement, 29 May 2026 (reference 19)"
+P47,Why fixed schedules matter in an outbreak,the Pandemic Fund made up to US$220.6m available,220.6,,1,"Pandemic Fund board statement, 29 May 2026 (reference 25)"
 P48,Why fixed schedules matter in an outbreak,existing grants across nine countries,9,R$pandemic_fund$efp_n,0,
 P49,Table 1,"Large commitments, lower preparedness (10)",10,R$quadrants$A,0,
 P50,Table 1,"Large commitments, higher preparedness (2)",2,R$quadrants$B,0,
@@ -59,4 +59,10 @@ P57,Limitations,the 20 commitments verified against signed agreements,20,R$popul
 P58,Limitations,retains nine of the ten countries,9,R$scenarios$signed_only$n_group,0,
 P59,Key messages,US$10.3bn in partner-government commitments,10.3,R$portfolio$partner_34_usd_bn,1,
 P60,Key messages,falls by about two thirds between 2026 and 2030,66,-R$us_functions$excl_bwa_change_pct,0,Reported in words
-P61,Figure 1 legend,the three countries that enter the shaded area,3,length(R$currency$dep20_new),0,
+P62,Where do large commitments meet weaker preparedness?,Seven of the ten ... rank in the highest global quartile of INFORM epidemic hazard and exposure,7,R$inform$group_n_top_epi,0,
+P63,Where do large commitments meet weaker preparedness?,six rank in the highest quartile for exposure to zoonoses,6,R$inform$group_n_top_zoon,0,
+P64,Figure 1 legend,score of 6.2 or more out of 10,6.2,R$inform$epi_q3,1,
+P65,Figure 1 legend,across 191 countries,191,R$inform$n_countries,0,
+P66,Where do large commitments meet weaker preparedness?,together accounting for 62.5% of reported Ebola outbreaks in the region,62.5,,1,"Koua et al 2023 (reference 13): 20 of 32 Ebola outbreaks, 2001-22"
+P67,Key messages,seven face high epidemic hazard,7,R$inform$group_n_top_epi,0,
+P68,Table 1,seven face high epidemic hazard,7,R$inform$group_n_top_epi,0,
