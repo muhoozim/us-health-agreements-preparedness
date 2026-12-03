@@ -1,0 +1,192 @@
+iso3,inform_country,inform_epi_hazard,inform_zoonoses,inform_vectorborne,inform_p2p,inform_water_food,inform_epidemic_risk,inform_risk_class,inform_epi_top_quartile,inform_zoon_top_quartile
+AFG,Afghanistan,6.9,8.4,5.1,6.2,7,7.4,Very High,TRUE,TRUE
+ALB,Albania,4.9,8.4,1.1,3.6,4,4,Medium,FALSE,TRUE
+DZA,Algeria,3.4,0,4.9,4.3,3.7,4,Medium,FALSE,FALSE
+AGO,Angola,6.7,4.3,7.6,6.7,7.5,5.7,High,TRUE,FALSE
+ATG,Antigua and Barbuda,3.5,,5.2,2.8,2,3.1,Low,FALSE,FALSE
+ARG,Argentina,4,,5.8,3.3,2.3,3.6,Medium,FALSE,FALSE
+ARM,Armenia,5.2,9.2,0.2,3.3,3.5,3.9,Medium,FALSE,TRUE
+AUS,Australia,2.2,0,4.1,2.5,1.7,2.5,Low,FALSE,FALSE
+AUT,Austria,1.7,1.9,0,2.5,2.1,2.5,Low,FALSE,FALSE
+AZE,Azerbaijan,5.6,9.2,1.6,4.1,3.8,4.2,Medium,FALSE,TRUE
+BHS,Bahamas,3.7,,4.7,3.4,2.9,3.5,Medium,FALSE,FALSE
+BHR,Bahrain,4.1,0,4.7,6.4,4,2.7,Low,FALSE,FALSE
+BGD,Bangladesh,7.6,8.2,9.4,5.8,5.3,6.1,High,TRUE,TRUE
+BRB,Barbados,4.4,,6,3,3.9,3.2,Low,FALSE,FALSE
+BLR,Belarus,2.4,4.5,0,2.7,1.9,2.6,Low,FALSE,FALSE
+BEL,Belgium,1.3,0,0,3.4,1.4,2.3,Low,FALSE,FALSE
+BLZ,Belize,4.6,,6.4,3.2,3.8,4.7,Medium,FALSE,FALSE
+BEN,Benin,7.3,6.1,8.1,7.1,7.7,5.7,High,TRUE,FALSE
+BTN,Bhutan,5.1,7.3,5.3,3.9,2.9,4,Medium,FALSE,FALSE
+BOL,Bolivia,4.7,,6.1,4.5,3,4.9,Medium,FALSE,FALSE
+BIH,Bosnia and Herzegovina,2,1.7,1,2.6,2.5,3.9,Medium,FALSE,FALSE
+BWA,Botswana,3.8,0.6,5.2,3.9,4.6,4,Medium,FALSE,FALSE
+BRA,Brazil,5.7,,8.8,3.4,2.3,4.5,Medium,FALSE,FALSE
+BRN,Brunei Darussalam,4.3,0,7.2,3.9,4.3,3.1,Low,FALSE,FALSE
+BGR,Bulgaria,4.6,9.1,0,2.7,1.6,3.5,Medium,FALSE,TRUE
+BFA,Burkina Faso,7.2,4.2,8.1,7.7,7.8,6.5,Very High,TRUE,FALSE
+BDI,Burundi,6.7,6.7,6.6,7,6.6,6.5,Very High,TRUE,FALSE
+CPV,Cabo Verde,4.7,4.5,4.8,4.7,4.8,3.8,Medium,FALSE,FALSE
+KHM,Cambodia,6.4,6.3,8.5,4.9,5,5.4,High,TRUE,FALSE
+CMR,Cameroon,7.8,8.7,8.4,7,6.5,6.5,Very High,TRUE,TRUE
+CAN,Canada,1.2,,0,2.4,1.1,2.1,Low,FALSE,FALSE
+CAF,Central African Republic,7.6,7.6,8.6,5.5,8,7.8,Very High,TRUE,FALSE
+TCD,Chad,7,2.8,7.7,7.1,8.5,7.2,Very High,TRUE,FALSE
+CHL,Chile,2.8,,1.8,3.7,2.8,3.3,Low,FALSE,FALSE
+CHN,China,5.8,7.1,7.9,4.5,1.8,4,Medium,FALSE,FALSE
+COL,Colombia,5.4,,8,4.1,2.7,5.1,High,FALSE,FALSE
+COM,Comoros,5.7,1.1,6.9,6.4,6.8,5.4,High,FALSE,FALSE
+COG,Congo,7,7,8.3,5.9,6.3,5.8,High,TRUE,FALSE
+COD,Congo DR,8.3,8.5,9,7.6,8.1,7.2,Very High,TRUE,TRUE
+CRI,Costa Rica,4.7,,6.6,3.9,3,3.6,Medium,FALSE,FALSE
+CIV,Côte d'Ivoire,7.7,7.7,8.7,6.6,7.6,6.2,High,TRUE,TRUE
+HRV,Croatia,2,2.4,1.2,2.4,2.1,3.1,Low,FALSE,FALSE
+CUB,Cuba,5.1,,8.2,3.6,1.3,3.2,Low,FALSE,FALSE
+CYP,Cyprus,2.4,0,3.9,2.9,2.5,3.1,Low,FALSE,FALSE
+CZE,Czech Republic,1.2,0,0,2.8,1.8,2.1,Low,FALSE,FALSE
+DNK,Denmark,1.7,0,0,3.9,2.2,1.6,Very Low,FALSE,FALSE
+DJI,Djibouti,4.6,1.4,6.2,5,5.1,5.5,High,FALSE,FALSE
+DMA,Dominica,3.8,,5.1,3.9,2.2,3.6,Medium,FALSE,FALSE
+DOM,Dominican Republic,6,,7.7,4.7,4.9,4.9,Medium,FALSE,FALSE
+ECU,Ecuador,5,,6.9,3.9,3.7,4.2,Medium,FALSE,FALSE
+EGY,Egypt,3.2,2.4,4,3.6,2.6,4.7,Medium,FALSE,FALSE
+SLV,El Salvador,5.9,,7.9,4.3,4.7,4.8,Medium,FALSE,FALSE
+GNQ,Equatorial Guinea,6.9,6.5,7.3,6.7,7.2,5.5,High,TRUE,FALSE
+ERI,Eritrea,5.9,2.2,5.9,6.4,7.8,5.8,High,FALSE,FALSE
+EST,Estonia,1,0,0,2.3,1.5,1.6,Very Low,FALSE,FALSE
+SWZ,Eswatini,3.8,1.3,3.9,5.1,4.4,4.5,Medium,FALSE,FALSE
+ETH,Ethiopia,7.4,7.1,7.2,7.4,8,6.1,High,TRUE,FALSE
+FJI,Fiji,3.5,0,5.8,3.9,3.1,3.3,Low,FALSE,FALSE
+FIN,Finland,1.1,0,0,2.3,1.8,1.3,Very Low,FALSE,FALSE
+FRA,France,1.3,0,0.6,2.8,1.6,2.5,Low,FALSE,FALSE
+GAB,Gabon,6.5,7.5,7.3,5.2,5.6,5,High,TRUE,FALSE
+GMB,Gambia,6.2,2.3,7.2,7.5,6.5,5.1,High,TRUE,FALSE
+GEO,Georgia,4.8,8.4,2.8,3.2,2.1,4.1,Medium,FALSE,TRUE
+DEU,Germany,1.4,0,0,2.8,2.3,2.1,Low,FALSE,FALSE
+GHA,Ghana,7.2,7.7,8.4,5.9,6.4,4.9,Medium,TRUE,TRUE
+GRC,Greece,4.8,8.1,3.1,2.7,3.1,3.7,Medium,FALSE,TRUE
+GRD,Grenada,3.6,,5.1,3.3,2.1,3.1,Low,FALSE,FALSE
+GTM,Guatemala,5.7,,6.8,4.9,5.3,5.4,High,FALSE,FALSE
+GIN,Guinea,8,8.9,8.3,7.1,7.2,6,High,TRUE,TRUE
+GNB,Guinea-Bissau,7,5,8.1,6.5,7.6,5.7,High,TRUE,FALSE
+GUY,Guyana,5.2,,7.8,2.3,4,4.4,Medium,FALSE,FALSE
+HTI,Haiti,7.3,,8.1,6.7,7.1,6.4,High,TRUE,FALSE
+HND,Honduras,5.9,,7.9,4.5,4.6,5.6,High,FALSE,FALSE
+HUN,Hungary,4.9,9.3,0,2.7,2.2,3.3,Low,FALSE,TRUE
+ISL,Iceland,2.2,,0,3.8,2.5,2.2,Low,FALSE,FALSE
+IND,India,7.4,8.1,9.3,4.9,5.3,5.1,High,TRUE,TRUE
+IDN,Indonesia,7.1,7.2,9.4,4.7,4.8,5.2,High,TRUE,FALSE
+IRN,Iran,6.3,9.3,5.7,3.9,3.3,4.7,Medium,TRUE,TRUE
+IRQ,Iraq,6.8,9.5,6.6,4.3,4.2,5.8,High,TRUE,TRUE
+IRL,Ireland,1.3,0,0,3.1,1.7,2.2,Low,FALSE,FALSE
+ISR,Israel,4,2.7,5.6,4.1,3.2,2.9,Low,FALSE,FALSE
+ITA,Italy,2.1,0,2.8,2.8,2.4,3,Low,FALSE,FALSE
+JAM,Jamaica,5.2,,7.2,3.8,4,3.8,Medium,FALSE,FALSE
+JPN,Japan,3.7,0,6.6,3.2,3.6,3.1,Low,FALSE,FALSE
+JOR,Jordan,4,2.2,4.5,4.7,4.3,4.6,Medium,FALSE,FALSE
+KAZ,Kazakhstan,4,7.3,1.5,2.6,2.7,3.3,Low,FALSE,FALSE
+KEN,Kenya,6.6,6.4,7.1,6.1,6.7,6.1,High,TRUE,FALSE
+KIR,Kiribati,4.5,,2.3,5.9,4.9,4.6,Medium,FALSE,FALSE
+PRK,Korea DPR,2.8,0,3.2,3.9,3.7,4.5,Medium,FALSE,FALSE
+KOR,Korea Republic of,2.9,0,4.6,3.9,2.5,2.6,Low,FALSE,FALSE
+KWT,Kuwait,3.8,2.2,4.3,4.9,3.7,3.4,Low,FALSE,FALSE
+KGZ,Kyrgyzstan,5.2,9.2,0.9,3.6,3,4.4,Medium,FALSE,TRUE
+LAO,Lao PDR,6.3,6.9,7.8,4.6,5.2,5.3,High,TRUE,FALSE
+LVA,Latvia,1,0,0,2.4,1.4,2.2,Low,FALSE,FALSE
+LBN,Lebanon,3.9,1.7,5,4.6,4,4.9,Medium,FALSE,FALSE
+LSO,Lesotho,3.6,1.5,0,5.2,6.1,4.8,Medium,FALSE,FALSE
+LBR,Liberia,7.5,8.2,7.3,6.8,7.6,6.3,High,TRUE,TRUE
+LBY,Libya,3.1,0,4.9,3,3.8,5.8,High,FALSE,FALSE
+LIE,Liechtenstein,1.2,0,0,1.9,2.7,1.3,Very Low,FALSE,FALSE
+LTU,Lithuania,1,0,0,2.4,1.4,1.9,Very Low,FALSE,FALSE
+LUX,Luxembourg,1.6,0,0,3.8,2.2,1.8,Very Low,FALSE,FALSE
+MDG,Madagascar,6.7,4.8,7.2,6.8,7.4,6,High,TRUE,FALSE
+MWI,Malawi,6.1,3.8,6.8,6.4,6.7,5.5,High,FALSE,FALSE
+MYS,Malaysia,5.3,0.4,9,4.2,3.7,3.3,Low,FALSE,FALSE
+MDV,Maldives,3.2,,0.8,5.4,2.8,3.2,Low,FALSE,FALSE
+MLI,Mali,6.4,5.5,7.9,6.2,5.6,6,High,TRUE,FALSE
+MLT,Malta,2.9,0,3.1,4.7,3.3,2.8,Low,FALSE,FALSE
+MHL,Marshall Islands,3.7,,0.9,4.7,4.8,4,Medium,FALSE,FALSE
+MRT,Mauritania,5.8,2.3,6.7,5.7,7.2,6,High,FALSE,FALSE
+MUS,Mauritius,3.7,0,7,3,3,3.2,Low,FALSE,FALSE
+MEX,Mexico,4.9,,7.1,3.9,2.7,4.7,Medium,FALSE,FALSE
+FSM,Micronesia,3.1,0,2.4,3.6,5.4,4.3,Medium,FALSE,FALSE
+MDA,Moldova Republic of,4.7,8.7,0,3.2,2.9,4,Medium,FALSE,TRUE
+MNG,Mongolia,1.9,0,0,3.7,3.4,3,Low,FALSE,FALSE
+MNE,Montenegro,2.6,1.3,2.7,2.9,3.3,3.1,Low,FALSE,FALSE
+MAR,Morocco,3.7,0,4.8,4.8,4.2,4.1,Medium,FALSE,FALSE
+MOZ,Mozambique,6.6,4.2,8,6.6,7,6.3,High,TRUE,FALSE
+MMR,Myanmar,6.6,7,8.9,4,4.6,5.7,High,TRUE,FALSE
+NAM,Namibia,4.7,2.1,5.1,5.1,5.8,4.6,Medium,FALSE,FALSE
+NRU,Nauru,3.8,,3,4.9,3.3,4,Medium,FALSE,FALSE
+NPL,Nepal,6.6,7.8,7.6,5.1,5.1,6,High,TRUE,TRUE
+NLD,Netherlands,1.7,0,0,3.5,2.8,1.8,Very Low,FALSE,FALSE
+NZL,New Zealand,2.1,,1,3.1,2,2.2,Low,FALSE,FALSE
+NIC,Nicaragua,5.9,,8.1,4.3,4.3,5,High,FALSE,FALSE
+NER,Niger,6.8,4.4,7.7,7,7.4,6.9,Very High,TRUE,FALSE
+NGA,Nigeria,7.9,8.5,9.2,6.7,6.4,6.4,High,TRUE,TRUE
+MKD,North Macedonia,4.9,9,0,3.1,3,3.9,Medium,FALSE,TRUE
+NOR,Norway,1,0,0,2.5,1.1,1.4,Very Low,FALSE,FALSE
+OMN,Oman,5.2,6.5,5.5,5,3.6,3,Low,FALSE,FALSE
+PAK,Pakistan,7.8,9.4,8.7,5.6,5.7,6.2,High,TRUE,TRUE
+PLW,Palau,2.3,0,2.5,3.5,2.8,2.9,Low,FALSE,FALSE
+PSE,Palestine,4.4,0,5.3,5.6,5.5,4.7,Medium,FALSE,FALSE
+PAN,Panama,5.4,,7.7,4,3.5,4.2,Medium,FALSE,FALSE
+PNG,Papua New Guinea,6.4,6.2,6.8,5.6,7,5.8,High,TRUE,FALSE
+PRY,Paraguay,5.1,,8,2.7,2.9,4.2,Medium,FALSE,FALSE
+PER,Peru,5.5,,6.9,4.2,4.9,5,High,FALSE,FALSE
+PHL,Philippines,6.8,6.6,9,4.7,5.4,5.4,High,TRUE,FALSE
+POL,Poland,2.3,2,0,2.6,4,2.8,Low,FALSE,FALSE
+PRT,Portugal,1.8,0,2.5,2.7,1.9,2.5,Low,FALSE,FALSE
+QAT,Qatar,3.1,0,3.4,5,3.1,2.2,Low,FALSE,FALSE
+ROU,Romania,4.6,9,0,2.6,2.1,3.9,Medium,FALSE,TRUE
+RUS,Russian Federation,3.2,6.3,1,2.3,2,3.7,Medium,FALSE,FALSE
+RWA,Rwanda,5.8,6.1,6.1,6,5.1,4.8,Medium,FALSE,FALSE
+KNA,Saint Kitts and Nevis,2.9,,3.6,2.9,2.2,2.8,Low,FALSE,FALSE
+LCA,Saint Lucia,4.5,,6.8,2.9,3,3.9,Medium,FALSE,FALSE
+VCT,Saint Vincent and the Grenadines,4.1,,5.2,3.8,3.2,3.6,Medium,FALSE,FALSE
+WSM,Samoa,2.7,,3.5,1.8,2.8,3,Low,FALSE,FALSE
+STP,Sao Tome and Principe,5.9,4.3,5.5,6,7.2,4.3,Medium,FALSE,FALSE
+SAU,Saudi Arabia,5.7,8.1,6.1,3.7,3.3,3.7,Medium,FALSE,TRUE
+SEN,Senegal,6.3,3.5,7.8,6.6,6.5,5.2,High,TRUE,FALSE
+SRB,Serbia,3.9,7.9,0,2.7,1.9,3.6,Medium,FALSE,TRUE
+SYC,Seychelles,2.6,0,3.7,3.8,2.3,3.2,Low,FALSE,FALSE
+SLE,Sierra Leone,7.7,7.9,7.9,7.2,7.7,6.1,High,TRUE,TRUE
+SGP,Singapore,4.3,0,7.7,4,3.3,1.9,Very Low,FALSE,FALSE
+SVK,Slovakia,1.9,2.3,0,2.5,2.4,2.8,Low,FALSE,FALSE
+SVN,Slovenia,1.4,1,0.5,2.4,1.6,2.2,Low,FALSE,FALSE
+SLB,Solomon Islands,5.6,4.1,5.4,5.7,7,5.1,High,FALSE,FALSE
+SOM,Somalia,6.3,2.3,7.2,6.5,7.7,7.8,Very High,TRUE,FALSE
+ZAF,South Africa,4.8,4.6,5.7,4.4,4.2,4.8,Medium,FALSE,FALSE
+SSD,South Sudan,7,5.2,7.9,6.6,7.9,7.5,Very High,TRUE,FALSE
+ESP,Spain,2.1,0,3.8,2.9,1.4,2.7,Low,FALSE,FALSE
+LKA,Sri Lanka,5.9,6.2,8.3,3.4,4.3,4.8,Medium,FALSE,FALSE
+SDN,Sudan,6.1,3.2,7.8,6.2,6.2,6,High,FALSE,FALSE
+SUR,Suriname,5.2,,7.9,3,3.3,4.1,Medium,FALSE,FALSE
+SWE,Sweden,1.7,0,0,3.7,2.5,1.8,Very Low,FALSE,FALSE
+CHE,Switzerland,1.9,0,0,3.7,3.4,1.8,Very Low,FALSE,FALSE
+SYR,Syria,5.4,8.6,4.8,3.3,2.7,5.9,High,FALSE,TRUE
+TJK,Tajikistan,6.1,8.9,5.2,4.8,3.7,4.6,Medium,FALSE,TRUE
+TZA,Tanzania,6.6,5.4,7.8,6.6,6.4,5.7,High,TRUE,FALSE
+THA,Thailand,5.7,3.2,9.3,3.6,3.1,4.4,Medium,FALSE,FALSE
+TLS,Timor-Leste,6.1,5.4,7.2,6,5.8,5.2,High,FALSE,FALSE
+TGO,Togo,7.4,7.4,8.1,6.9,7.1,6.1,High,TRUE,FALSE
+TON,Tonga,3.8,,5.3,2.7,3.1,3.8,Medium,FALSE,FALSE
+TTO,Trinidad and Tobago,4.9,,7.2,3.2,3.4,4,Medium,FALSE,FALSE
+TUN,Tunisia,2.8,0,3.1,4,3.7,3.8,Medium,FALSE,FALSE
+TUR,Turkey,6.2,9.3,5,4.2,3.4,5,High,TRUE,TRUE
+TKM,Turkmenistan,5.6,9.3,2.9,3.1,3.1,3.9,Medium,FALSE,TRUE
+TUV,Tuvalu,4.2,,1.9,4.8,5.4,3.7,Medium,FALSE,FALSE
+UGA,Uganda,7.9,8.1,8.5,7.2,7.5,6.4,High,TRUE,TRUE
+UKR,Ukraine,3.9,7.9,0,2.6,2.4,4.3,Medium,FALSE,TRUE
+ARE,United Arab Emirates,5.5,7.1,6.5,4.4,3.2,2.5,Low,FALSE,FALSE
+GBR,United Kingdom,1.5,0,0,3.2,2.2,1.9,Very Low,FALSE,FALSE
+USA,United States of America,4,,6.5,2.8,1.9,3.3,Low,FALSE,FALSE
+URY,Uruguay,3,,4.2,2.9,1.6,2.5,Low,FALSE,FALSE
+UZB,Uzbekistan,6.1,9.6,3.6,3.3,4,4.3,Medium,FALSE,TRUE
+VUT,Vanuatu,4.4,0,5.8,4.7,5.8,4.5,Medium,FALSE,FALSE
+VEN,Venezuela,5.4,,8.3,3.3,2.8,4.9,Medium,FALSE,FALSE
+VNM,Viet Nam,6.9,7.8,9.2,4.2,3.7,4.7,Medium,TRUE,TRUE
+YEM,Yemen,6.9,8.1,6.3,6.3,6.7,7,Very High,TRUE,TRUE
+ZMB,Zambia,6.5,3.6,7.2,6.8,7.6,5.5,High,TRUE,FALSE
+ZWE,Zimbabwe,4.8,3,5.9,4.9,5.1,5.2,High,FALSE,FALSE
