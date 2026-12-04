@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (4 December 2026)
+
+- `data/paper_numbers.csv`: the article phrases for P22, P42, P62, P63 and P66 follow the authors' final wording. No number changes.
+- `CITATION.cff`: `cff-version` restored to 1.2.0 (the file format version), which release 1.3.0 had changed by mistake.
+
 ## 1.3.0 (4 December 2026)
 
 - The article takes Dr Swahn's title, "Protecting global health security under US bilateral health agreements"; the README, citation file and workbooks follow it.
