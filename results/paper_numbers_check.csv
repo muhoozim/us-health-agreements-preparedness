@@ -20,7 +20,7 @@ P18,Where do large commitments meet weaker preparedness?,the 2025 global average
 P19,Where do large commitments meet weaker preparedness?,Spearman's ρ=0.04,0.04,R$cor$pledge_spar$rho,2,,0.03517628,0.04,reproduced
 P20,Where do large commitments meet weaker preparedness?,95% confidence interval -0.35,-0.35,R$cor$pledge_spar$lo,2,,-0.35297968,-0.35,reproduced
 P21,Where do large commitments meet weaker preparedness?,to 0.40,0.4,R$cor$pledge_spar$hi,2,,0.40257136,0.4,reproduced
-P22,Where do large commitments meet weaker preparedness?,Ten countries had pledge shares of at least 10% and preparedness scores below the global average,10,R$group$n,0,,10,10,reproduced
+P22,Where do large commitments meet weaker preparedness?,Ten of the 12 countries with pledge shares of at least 10% also had preparedness scores below the global average,10,R$group$n,0,,10,10,reproduced
 P23,Where do large commitments meet weaker preparedness?,approximately 462 million people,462,R$group$pop_m,0,,462.035081,462,reproduced
 P24,Where do large commitments meet weaker preparedness?,a 5% pledge-share threshold identifies 15 countries,15,"R$grid$n[R$grid$threshold == 5 & startsWith(R$grid$measure, 'SPAR')]",0,,15,15,reproduced
 P25,Where do large commitments meet weaker preparedness?,a 20% threshold identifies five,5,"R$grid$n[R$grid$threshold == 20 & startsWith(R$grid$measure, 'SPAR')]",0,,5,5,reproduced
@@ -40,7 +40,7 @@ P38,"Debt, exchange rates and falling US support add pressure",Workforce funding
 P39,"Debt, exchange rates and falling US support add pressure",surveillance and outbreak response declines by 17%,17,-R$us_functions$by_area_16[['Surveillance & Outbreak Response']],0,,17.30302617,17,reproduced
 P40,"Debt, exchange rates and falling US support add pressure","In Malawi, the planned annual reduction alone equals 23.5%",23.5,R$us_functions$drop_pct_gghed_max,1,,23.52119742,23.5,reproduced
 P41,Preparedness grants reach some signatories,17 of the 34 signatories received single-country awards,17,R$pandemic_fund$n_single,0,,17,17,reproduced
-P42,Preparedness grants reach some signatories,totalling US$383m,383,R$pandemic_fund$single_total_usd_m,0,,383.322503,383,reproduced
+P42,Preparedness grants reach some signatories,awards totaling US$383m,383,R$pandemic_fund$single_total_usd_m,0,,383.322503,383,reproduced
 P43,Preparedness grants reach some signatories,Five of the ten countries ... did not receive a single-country award,5,R$group$n_no_single,0,,5,5,reproduced
 P44,Preparedness grants reach some signatories,among 15 countries invited to a targeted funding call,15,,0,Pandemic Fund fourth call guidance note (reference 21),,,external source
 P45,Why fixed schedules matter in an outbreak,a 1% deviation ... was associated with a 0.61% deviation,0.61,,2,Liang and Tussing 2019 (reference 22),,,external source
@@ -59,10 +59,10 @@ P57,Limitations,the 20 commitments verified against signed agreements,20,R$popul
 P58,Limitations,retains nine of the ten countries,9,R$scenarios$signed_only$n_group,0,,9,9,reproduced
 P59,Key messages,US$10.3bn in partner-government commitments,10.3,R$portfolio$partner_34_usd_bn,1,,10.26665108,10.3,reproduced
 P60,Key messages,falls by about two thirds between 2026 and 2030,66,-R$us_functions$excl_bwa_change_pct,0,Reported in words,66.21514755,66,reproduced
-P62,Where do large commitments meet weaker preparedness?,Seven of the ten ... also rank in the highest global quartile of epidemic hazard,7,R$inform$group_n_top_epi,0,,7,7,reproduced
-P63,Where do large commitments meet weaker preparedness?,six rank in the highest quartile for exposure to zoonoses,6,R$inform$group_n_top_zoon,0,,6,6,reproduced
+P62,Where do large commitments meet weaker preparedness?,Seven of the ten ... rank in the highest global quartile of epidemic hazard,7,R$inform$group_n_top_epi,0,,7,7,reproduced
+P63,Where do large commitments meet weaker preparedness?,Six also rank in the highest quartile for exposure to zoonotic diseases,6,R$inform$group_n_top_zoon,0,,6,6,reproduced
 P64,Figure 1 legend,score of 6.2 or more out of 10,6.2,R$inform$epi_q3,1,,6.2,6.2,reproduced
 P65,Figure 1 legend,across 191 countries,191,R$inform$n_countries,0,,191,191,reproduced
-P66,Where do large commitments meet weaker preparedness?,together accounting for 62.5% of reported Ebola outbreaks in the region,62.5,,1,"Koua et al 2023 (reference 13): 20 of 32 Ebola outbreaks, 2001-22",,,external source
+P66,Where do large commitments meet weaker preparedness?,together accounted for 62.5% of reported Ebola outbreaks,62.5,,1,"Koua et al 2023 (reference 13): 20 of 32 Ebola outbreaks, 2001-22",,,external source
 P67,Key messages,seven face high epidemic hazard,7,R$inform$group_n_top_epi,0,,7,7,reproduced
 P68,Table 1,seven face high epidemic hazard,7,R$inform$group_n_top_epi,0,,7,7,reproduced
