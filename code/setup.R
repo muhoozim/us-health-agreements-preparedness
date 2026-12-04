@@ -1,11 +1,11 @@
 # =============================================================================
 # setup.R
-# Project : Fixed spending targets and outbreak preparedness in US bilateral
-#           health agreements (BMJ Analysis)
+# Project : Protecting global health security under US bilateral health
+#           agreements (BMJ Analysis)
 # Purpose : Paths, packages, constants and helper functions shared by every
 #           script. Sourced by run_all.R; not meant to be run alone.
 # Authors : Michael Muhoozi, Monica H Swahn (VCU School of Public Health)
-# Version : 1.2.0, 3 Dec 2026
+# Version : 1.3.0, 4 Dec 2026
 # =============================================================================
 
 # ---- Packages ---------------------------------------------------------------

@@ -66,15 +66,19 @@ short <- function(x) recode(x, "United Republic of Tanzania" = "Tanzania",
 debt_levels <- c("High risk or in debt distress", "Low or moderate risk", "Not rated under LIC-DSF")
 
 # ---- Figure 1: pledge share x SPAR; fill = debt distress, ring = epidemic hazard, area = US funding
-# Debt distress is a graduated single-hue ramp (light to dark blue) for the four LIC-DSF ratings;
-# countries not rated under the framework are grey triangles. High epidemic hazard is a red border,
-# the one warm accent, so that it stands out. * marks the 2026 Ebola outbreak countries. Explanations of the axes, the
+# Debt distress is a graduated single-hue ramp (light to dark red) for the four LIC-DSF ratings;
+# countries not rated under the framework are grey triangles. High epidemic hazard is a thick border
+# in a contrasting hue (HAZ) over a white halo. * marks the countries with Ebola cases in 2026.
+# The vertical axis is labelled "preparedness"; the legend defines it as the SPAR 2025 score. Explanations of the axes, the
 # rating framework and INFORM sit in the article's figure legend, not in the figure.
 DEBT_LEVELS <- c("Low", "Moderate", "High", "In debt distress", "Not rated")
-EBOLA_2026  <- c("COD", "UGA")   # named in WHO's PHEIC declaration of 17 May 2026 (Bundibugyo virus disease)
-DEBT_FILL   <- setNames(c("#deebf7", "#9ecae1", "#3182bd", "#08306b", "#bdbdbd"), DEBT_LEVELS)
+# Ebola cases in 2026: DR Congo and Uganda (named in WHO's emergency declaration of 17 May 2026) and
+# Kenya and Nigeria (imported cases reported by October 2026)
+EBOLA_2026  <- c("COD", "UGA", "KEN", "NGA")
+DEBT_FILL   <- setNames(c("#fee0d2", "#fc9272", "#de2d26", "#67000d", "#bdbdbd"), DEBT_LEVELS)
 DEBT_SHAPE  <- setNames(c(21, 21, 21, 21, 24), DEBT_LEVELS)
-LINE <- "#2b2b2b"; HAZ <- "#d7191c"; ZONE1 <- "#f3ead9"; ZONE_INK <- "#8a5a12"
+LINE <- "#2b2b2b"; HAZ <- "#00a3a6"; ZONE1 <- "#f3ead9"; ZONE_INK <- "#8a5a12"
+HAZ_STROKE <- 1.35
 EPI_LAB <- "High epidemic hazard"
 f1 <- s34 %>%
   mutate(debt5 = factor(coalesce(as.character(dsf_overall_risk), "Not rated"), levels = DEBT_LEVELS),
@@ -104,17 +108,17 @@ fig1 <- function(fam, sized = TRUE) {
     geom_vline(xintercept = PLEDGE_THRESHOLD, colour = LINE, linewidth = 0.6) +
     geom_hline(yintercept = SPAR_GLOBAL_MEAN, colour = LINE, linewidth = 0.6) +
     annotate("text", x = 0.0108, y = SPAR_GLOBAL_MEAN - 0.8, hjust = 0, vjust = 1, size = pt(8), family = fam,
-             colour = LINE, fontface = "bold", label = sprintf("SPAR average (%d)", SPAR_GLOBAL_MEAN)) +
+             colour = LINE, fontface = "bold", label = sprintf("Preparedness average (%d)", SPAR_GLOBAL_MEAN)) +
     annotate("text", x = 76, y = 26.2, hjust = 1, vjust = 0, size = pt(8), family = fam, colour = ZONE_INK,
-             fontface = "bold", lineheight = 0.95, label = "Pledge share ≥10%,\nbelow SPAR average") +
+             fontface = "bold", lineheight = 0.95, label = "Pledge share ≥10%,\nbelow-average preparedness") +
     # Epidemic hazard: a thick blue border, set marker by marker so that each country's border is
     # drawn with its own marker (larger markers first), over a white halo that separates it from
     # neighbouring markers. The invisible layer only supplies the legend key.
     do.call(geom_point, c(list(data = ring_df, mapping = m(shape = debt5), fill = NA, colour = "white",
-                               stroke = 2.4, show.legend = FALSE), fixed)) +
+                               stroke = HAZ_STROKE + 1.4, show.legend = FALSE), fixed)) +
     do.call(geom_point, c(list(data = pts_df, mapping = m(fill = debt5, shape = debt5),
                                colour = if_else(pts_df$inform_epi_top_quartile, HAZ, INK),
-                               stroke = if_else(pts_df$inform_epi_top_quartile, 1.0, 0.3), alpha = 0.92), fixed)) +
+                               stroke = if_else(pts_df$inform_epi_top_quartile, HAZ_STROKE, 0.3), alpha = 0.92), fixed)) +
     do.call(geom_point, c(list(data = ring_df, mapping = m(shape = debt5, colour = EPI_LAB), fill = NA, alpha = 0,
                                show.legend = c(colour = TRUE, shape = FALSE, size = FALSE, fill = FALSE)), fixed)) +
     # One label layer, so that labels avoid each other; point.size tells ggrepel each marker's size.
@@ -132,9 +136,9 @@ fig1 <- function(fam, sized = TRUE) {
     scale_colour_manual(values = setNames(HAZ, EPI_LAB), name = NULL) +
     guides(fill = guide_legend(order = 1, override.aes = list(size = 3.6, stroke = 0.3)),
            shape = guide_legend(order = 1),
-           colour = guide_legend(order = 2, override.aes = list(shape = 21, size = 3.6, fill = "white", stroke = 1.0, alpha = 1))) +
+           colour = guide_legend(order = 2, override.aes = list(shape = 21, size = 3.6, fill = "white", stroke = HAZ_STROKE, alpha = 1))) +
     labs(x = "Average annual partner commitment, as share of 2023 government health spending",
-         y = "Preparedness: SPAR 2025 score (0-100)") +
+         y = "Preparedness score (0-100)") +
     theme_paper(fam, 9) +
     theme(axis.text = element_text(size = 7, colour = INK2), legend.text = element_text(size = 8, colour = INK),
           legend.title = element_text(size = 9, face = "bold"))
@@ -154,29 +158,42 @@ write_csv(f1 %>% transmute(iso3, country, label = lab, pledge_share_pct, pledge_
                            us_funding_usd, debt_rating = as.character(debt5), debt_group, pf_single_n, screen_group,
                            screen_group_dep20, inform_epi_hazard, inform_epi_top_quartile, inform_zoonoses,
                            inform_zoon_top_quartile, inform_epidemic_risk, inform_risk_class,
-                           pheic_2026 = iso3 %in% EBOLA_2026),
+                           ebola_cases_2026 = iso3 %in% EBOLA_2026),
           file.path(OUT_T, "Figure1_data.csv"), na = "")
 
 # ---- eFigure 2: the same screen with the two external indices ------------------
 ef1 <- bind_rows(
-  f1 %>% transmute(iso3, lab = short(country), pledge_share_pct, us_funding_usd, debt5, score = ghs_overall_2021,
+  f1 %>% transmute(iso3, lab, pledge_share_pct, us_funding_usd, debt5, inform_epi_top_quartile, score = ghs_overall_2021,
                    ref = REF$GHS_MEDIAN_2021,
                    panel = sprintf("A  Global Health Security Index 2021 (34 agreements; index median %.1f)", REF$GHS_MEDIAN_2021)),
   f1 %>% filter(!is.na(ahs_overall_2026)) %>%
-    transmute(iso3, lab = short(country), pledge_share_pct, us_funding_usd, debt5, score = ahs_overall_2026,
+    transmute(iso3, lab, pledge_share_pct, us_funding_usd, debt5, inform_epi_top_quartile, score = ahs_overall_2026,
               ref = REF$AHS_MEDIAN_2026,
               panel = sprintf("B  Africa Health Security Index 2026 (25 agreements; index median %.2f)", REF$AHS_MEDIAN_2026)))
 check(sum(!is.na(ef1$score)) == 59, "eFigure 2 draws 34 + 25 points")
 efig1 <- function(fam) {
   refs <- ef1 %>% distinct(panel, ref)
+  ef_pts <- arrange(ef1, panel, desc(us_funding_usd))
+  ef_lab <- ef1 %>% filter(pledge_share_pct >= 5 | score > 50) %>%
+    left_join(select(f1, iso3, screen_group), by = "iso3") %>%
+    mutate(psz = SIZE_RANGE[1] + diff(SIZE_RANGE) * sqrt(us_funding_usd / 1e6 / SIZE_MAX),
+           lab_col = if_else(screen_group, INK, INK2), lab_face = if_else(screen_group, "bold", "plain"))
   ggplot(ef1, aes(pledge_share_pct, score)) +
     geom_rect(data = refs, aes(xmin = PLEDGE_THRESHOLD, xmax = 80, ymin = 15, ymax = ref), inherit.aes = FALSE, fill = ZONE1) +
     geom_hline(data = refs, aes(yintercept = ref), colour = INK2, linewidth = 0.3, linetype = "22") +
     geom_vline(xintercept = PLEDGE_THRESHOLD, colour = INK2, linewidth = 0.3, linetype = "22") +
-    geom_point(data = arrange(ef1, desc(us_funding_usd)), aes(size = us_funding_usd / 1e6, fill = debt5, shape = debt5),
-               colour = INK, stroke = 0.3, alpha = 0.92) +
-    geom_text_repel(data = filter(ef1, pledge_share_pct >= 5 | score > 50), aes(label = lab), size = 2.2, family = fam,
-                    colour = INK, segment.size = 0.2, segment.colour = INK2, max.overlaps = Inf, seed = 7) +
+    geom_point(data = filter(ef_pts, inform_epi_top_quartile), aes(size = us_funding_usd / 1e6, shape = debt5),
+               fill = NA, colour = "white", stroke = HAZ_STROKE + 1.4, show.legend = FALSE) +
+    geom_point(data = ef_pts, aes(size = us_funding_usd / 1e6, fill = debt5, shape = debt5),
+               colour = if_else(ef_pts$inform_epi_top_quartile, HAZ, INK),
+               stroke = if_else(ef_pts$inform_epi_top_quartile, HAZ_STROKE, 0.3), alpha = 0.92) +
+    geom_point(data = filter(ef_pts, inform_epi_top_quartile), aes(size = us_funding_usd / 1e6, shape = debt5, colour = EPI_LAB),
+               fill = NA, alpha = 0, show.legend = c(colour = TRUE, shape = FALSE, size = FALSE, fill = FALSE)) +
+    geom_text_repel(data = ef_lab, aes(label = lab, point.size = psz), size = 7 / .pt, family = fam,
+                    colour = ef_lab$lab_col, fontface = ef_lab$lab_face, min.segment.length = 0.15,
+                    segment.size = 0.2, segment.colour = "#8a877f", box.padding = 0.22, point.padding = 0.1,
+                    max.overlaps = Inf, seed = 7, force = 2, force_pull = 0.6, max.iter = 20000,
+                    bg.colour = "white", bg.r = 0.08) +
     facet_wrap(~ panel, ncol = 1) +
     scale_x_log10(breaks = c(0.01, 0.1, 1, 10, 50), labels = c("0.01%", "0.1%", "1%", "10%", "50%"), limits = c(0.01, 80)) +
     scale_y_continuous(limits = c(15, 65), breaks = seq(20, 60, 10)) +
@@ -184,13 +201,15 @@ efig1 <- function(fam) {
                labels = c("US$100m", "US$500m", "US$1bn", "US$2bn"), name = "Planned US funding") +
     scale_fill_manual(values = DEBT_FILL, drop = FALSE, name = "Debt distress rating") +
     scale_shape_manual(values = DEBT_SHAPE, drop = FALSE, name = "Debt distress rating") +
+    scale_colour_manual(values = setNames(HAZ, EPI_LAB), name = NULL) +
     guides(fill = guide_legend(order = 1, override.aes = list(size = 3.4, stroke = 0.3)), shape = guide_legend(order = 1),
-           size = guide_legend(order = 2, override.aes = list(fill = "white", shape = 21, stroke = 0.3))) +
+           colour = guide_legend(order = 2, override.aes = list(shape = 21, size = 3.4, fill = "white", stroke = HAZ_STROKE, alpha = 1)),
+           size = guide_legend(order = 3, override.aes = list(fill = "white", shape = 21, stroke = 0.3))) +
     labs(x = "Average annual partner commitment, as share of 2023 government health spending",
          y = "Index score (0-100)") +
     theme_paper(fam, 8.5)
 }
-save_fig(efig1, "eFigure2_external_indices", 7.4, 7.4)
+save_fig(efig1, "eFigure2_external_indices", 7.4, 9.4)
 
 # ---- eFigure 3: preparedness by agreement status --------------------------------
 ef2 <- idx %>% mutate(group = factor(if_else(agreement, "Agreement", "No agreement"), levels = c("No agreement", "Agreement")),
