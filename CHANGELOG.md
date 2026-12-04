@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (4 December 2026)
+
+- The article takes Dr Swahn's title, "Protecting global health security under US bilateral health agreements"; the README, citation file and workbooks follow it.
+- Figure 1: debt distress returns to the graduated red scale, and high epidemic hazard is a thick teal border with a white halo so that it stands out against the red fills. The vertical axis is labelled "Preparedness score" (the legend defines it as the SPAR 2025 score), the reference line "Preparedness average (63)" and the shaded area "Pledge share ≥10%, below-average preparedness". An asterisk marks the four countries with Ebola cases in 2026: DR Congo and Uganda (WHO emergency declaration, 17 May 2026) and Kenya and Nigeria (imported cases).
+- eFigure 2 (Global Health Security Index and Africa Health Security Index) now shows the same epidemic hazard border, asterisks and bold names for the ten countries, and is taller so that labels do not overlap.
+- `results/tables/Figure1_data.csv`: the column `pheic_2026` is renamed `ebola_cases_2026` and now flags all four countries.
+- `data/paper_numbers.csv` follows the revised wording (P22, P62). No estimate or number in the article changes.
+
 ## 1.2.0 (3 December 2026)
 
 - Figure 1: debt distress is now a graduated blue scale (low to in debt distress) and high epidemic hazard a red border, so that hazard stands out; the shaded area has a short bold label and the SPAR average label is bold; an asterisk marks the Democratic Republic of the Congo and Uganda, named in WHO's Ebola emergency declaration of 17 May 2026. eFigure 2 uses the same colours and shading.
