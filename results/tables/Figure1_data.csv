@@ -1,4 +1,4 @@
-iso3,country,label,pledge_share_pct,pledge_dep20_pct,spar_2025,us_funding_usd,debt_rating,debt_group,pf_single_n,screen_group,screen_group_dep20,inform_epi_hazard,inform_epi_top_quartile,inform_zoonoses,inform_zoon_top_quartile,inform_epidemic_risk,inform_risk_class,pheic_2026
+iso3,country,label,pledge_share_pct,pledge_dep20_pct,spar_2025,us_funding_usd,debt_rating,debt_group,pf_single_n,screen_group,screen_group_dep20,inform_epi_hazard,inform_epi_top_quartile,inform_zoonoses,inform_zoon_top_quartile,inform_epidemic_risk,inform_risk_class,ebola_cases_2026
 AGO,Angola,Angola,0.8033703471981967,1.0042129339977457,55,71000000,Not rated,Not rated under LIC-DSF,1,FALSE,FALSE,6.7,TRUE,4.3,FALSE,5.7,High,FALSE
 BOL,Bolivia (Plurinational State of),Bolivia,0.03172991035129938,0.03966238793912422,30,10000000,Not rated,Not rated under LIC-DSF,0,FALSE,FALSE,4.7,FALSE,,FALSE,4.9,Medium,FALSE
 BWA,Botswana,Botswana,13.877531035456236,17.346913794320294,41,99640000,Not rated,Not rated under LIC-DSF,0,TRUE,TRUE,3.8,FALSE,0.6,FALSE,4,Medium,FALSE
@@ -15,14 +15,14 @@ ETH,Ethiopia,Ethiopia,9.171267482282156,11.464084352852694,70,1016000000,In debt
 GTM,Guatemala,Guatemala,0.01257608133293764,0.01572010166617205,44,60000000,Not rated,Not rated under LIC-DSF,0,FALSE,FALSE,5.7,FALSE,,FALSE,5.4,High,FALSE
 GIN,Guinea,Guinea,5.465386192124375,6.831732740155468,66,91000000,Moderate,Low or moderate risk,0,FALSE,FALSE,8,TRUE,8.9,TRUE,6,High,FALSE
 HND,Honduras,Honduras,0.3992007716177703,0.4990009645222128,28,29600000,Moderate,Low or moderate risk,1,FALSE,FALSE,5.9,FALSE,,FALSE,5.6,High,FALSE
-KEN,Kenya,Kenya,8.051492875574873,8.051492875574873,62,1631470000,High,High risk or in debt distress,0,FALSE,FALSE,6.6,TRUE,6.4,FALSE,6.1,High,FALSE
+KEN,Kenya,Kenya*,8.051492875574873,8.051492875574873,62,1631470000,High,High risk or in debt distress,0,FALSE,FALSE,6.6,TRUE,6.4,FALSE,6.1,High,TRUE
 LSO,Lesotho,Lesotho,20.17233710355254,25.215421379440674,43,232000000,Moderate,Low or moderate risk,0,TRUE,TRUE,3.6,FALSE,1.5,FALSE,4.8,Medium,FALSE
 LBR,Liberia,Liberia,17.763972349109824,22.20496543638728,51,124418400,High,High risk or in debt distress,0,TRUE,TRUE,7.5,TRUE,8.2,TRUE,6.3,High,FALSE
 MDG,Madagascar,Madagascar,5.257474462598799,6.571843078248498,38,134305000,Moderate,Low or moderate risk,0,FALSE,FALSE,6.7,TRUE,4.8,FALSE,6,High,FALSE
 MWI,Malawi,Malawi,25.762254705640157,32.2028183820502,57,792000000,In debt distress,High risk or in debt distress,1,TRUE,TRUE,6.1,FALSE,3.8,FALSE,5.5,High,FALSE
 MOZ,Mozambique,Mozambique,2.994822678532993,3.743528348166241,56,1829380000,High,High risk or in debt distress,0,FALSE,FALSE,6.6,TRUE,4.2,FALSE,6.3,High,FALSE
 NER,Niger,Niger,8.802912488166468,11.003640610208084,54,107400000,High,High risk or in debt distress,0,FALSE,TRUE,6.8,TRUE,4.4,FALSE,6.9,Very High,FALSE
-NGA,Nigeria,Nigeria,27.25637815501804,34.07047269377255,60,2078224000,Not rated,Not rated under LIC-DSF,0,TRUE,TRUE,7.9,TRUE,8.5,TRUE,6.4,High,FALSE
+NGA,Nigeria,Nigeria*,27.25637815501804,34.07047269377255,60,2078224000,Not rated,Not rated under LIC-DSF,0,TRUE,TRUE,7.9,TRUE,8.5,TRUE,6.4,High,TRUE
 PAN,Panama,Panama,0.1033227896714146,0.12915348708926822,68,22500000,Not rated,Not rated under LIC-DSF,0,FALSE,FALSE,5.4,FALSE,,FALSE,4.2,Medium,FALSE
 PNG,Papua New Guinea,Papua New Guinea,0.09258655874021504,0.11573319842526876,44,15000000,High,High risk or in debt distress,1,FALSE,FALSE,6.4,TRUE,6.2,FALSE,5.8,High,FALSE
 RWA,Rwanda,Rwanda,4.086244220560458,5.107805275700572,53,157780000,Moderate,Low or moderate risk,1,FALSE,FALSE,5.8,FALSE,6.1,FALSE,4.8,Medium,FALSE
