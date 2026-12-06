@@ -41,7 +41,7 @@ wb = Workbook()
 ws = wb.active; ws.title = "README"
 txt = [
     ("Analysis workbook - Excel replication of the main R results", TITLE),
-    ("Protecting global health security under US bilateral health agreements (BMJ Analysis; release v1.3.1). The pledge share is called exposure in column names.", BLACK),
+    ("Protecting global health security under US bilateral health agreements (BMJ Analysis; release v1.3.2). The pledge share is called exposure in column names.", BLACK),
     ("", BLACK),
     ("Colour legend", BOLD),
     ("Blue text = hard-coded inputs (source data or assumptions). Black text = formulas. Green text = links to another sheet. Yellow fill = key assumptions you can change.", BLACK),
@@ -69,7 +69,7 @@ inputs = [
     ("Pledge share cut-off (share of 2023 domestic government health spending)", 0.10, "0%", "Main cut-off, a round analytical choice; 5-20% on 'Sensitivity'."),
     ("SPAR global average, 2025", 63, "0", "WHO e-SPAR 2025 file, row 'AVG Global Capacity' (updated 12 Nov 2026)."),
     ("Currency fall scenario", 0.20, "0%", "13 of 34 currencies lost >=20% over a three-year interval, 2015-23 (WHO GHED annual average exchange rates)."),
-    ("(not used)", 0, "0", "Version 4 projection to 2028 removed."),
+    ("(not used)", 0, "0", "Not used."),
     ("Health workforce threshold (doctors + nurses/midwives per 10 000)", 44.5, "0.0", "WHO SDG index threshold."),
     ("External dependence threshold (external share of CHE)", 0.25, "0%", "Descriptive flag used in supplement."),
     ("Pandemic Fund grant period, years", 3, "0", "Typical project duration; used to annualise grants."),

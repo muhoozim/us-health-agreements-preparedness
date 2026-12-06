@@ -77,7 +77,7 @@ kff <- cofin %>% select(iso3, country_kff = country, us_funding_usd, coinvest_us
          # The annual average uses each agreement's documented term (3 or 5 years).
          coinvest_annual_usd = coinvest_usd / term_years,
          us_annual_usd = us_funding_usd / term_years,
-         coinvest_annual_5yr_usd = coinvest_usd / 5,            # v4 rule, kept for the replication check
+         coinvest_annual_5yr_usd = coinvest_usd / 5,            # five-year term for every agreement (sensitivity analysis)
          us_change_vs_fy21_25_pct = 100 * (us_mou_fy26_30_usd / us_planned_fy21_25_usd - 1),
          text_public_kff = coalesce(text_public_kff, FALSE),
          usd_pledge_assumed = split_published & iso3 != "KEN",

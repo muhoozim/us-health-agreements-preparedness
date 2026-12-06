@@ -195,17 +195,17 @@ phl_row <- master %>% filter(iso3 == "PHL") %>%
          usd_pledge_assumed = TRUE)
 scen <- bind_rows(
   run_scenario(s34, "Primary: KFF amounts, documented 3- or 5-year terms", "Main analysis"),
-  run_scenario(s34 %>% mutate(term_years = 5), "Version 4 rule: every amount divided by five", "Replicates the earlier draft"),
+  run_scenario(s34 %>% mutate(term_years = 5), "Five-year term for every agreement (amount divided by five)", "Sensitivity analysis"),
   run_scenario(mwi_alt("signed_programme_schedule"), "Malawi: signed programme schedule (US$55m)", "Appendix 1"),
   run_scenario(mwi_alt("signed_budget_increases"), "Malawi: signed budget increases (US$313.6m)", "Section 5.1"),
   run_scenario(s34 %>% filter(iso3 != "MWI"), "Malawi excluded", "33 countries"),
   run_scenario(bind_rows(s34, phl_row), "Philippines added (embassy split)", "35 countries"),
   run_scenario(s34 %>% filter(evidence_status == "Signed text"), "Signed texts only", "Amounts verified against a signed text"))
 write_out(scen, "eTable_numerator_scenarios")
-R$scenarios <- split(scen, seq_len(nrow(scen))) %>% setNames(c("primary", "v4_five_year", "mwi_programme",
+R$scenarios <- split(scen, seq_len(nrow(scen))) %>% setNames(c("primary", "five_year_terms", "mwi_programme",
                                                                "mwi_budget", "mwi_excluded", "phl_added", "signed_only"))
 R$scenarios <- map(R$scenarios, ~ as.list(.x))
-check(R$scenarios$v4_five_year$n_group == 9, "version 4 rule reproduces the earlier nine-country group")
+check(R$scenarios$five_year_terms$n_group == 9, "five-year terms for every agreement give a nine-country group")
 R$malawi <- list(
   kff = s34$pledge_share_pct[s34$iso3 == "MWI"],
   programme = R$scenarios$mwi_programme$malawi_share, budget = R$scenarios$mwi_budget$malawi_share,
@@ -397,16 +397,6 @@ R$inform$group_n_high_class <- sum(grp$inform_risk_class %in% c("High", "Very Hi
 check(R$inform$group_n_top_epi == 7 && R$inform$group_n_top_zoon == 6,
       "INFORM flags: 7 of the 10 in the top epidemic-hazard quartile, 6 in the top zoonoses quartile")
 
-# ---- M. Replication of version 4 ----------------------------------------------
-v4 <- tribble(~metric, ~v4_value, ~v5_rule_v4, ~v5_primary,
-  "Median pledge share (%)", 6.76, median(s34$pledge_share_5yr_pct), R$pledge$median,
-  "Upper quartile (%)", 16.42, unname(quantile(s34$pledge_share_5yr_pct, .75)), R$pledge$q3,
-  "Countries in screening group", 9, R$scenarios$v4_five_year$n_group, R$group$n,
-  "Botswana pledge share (%)", 8.33, R$pledge$botswana_5yr, R$pledge$botswana,
-  "South Sudan pledge share (%)", 11.09, R$pledge$south_sudan_5yr, R$pledge$south_sudan,
-  "Countries added by 20% depreciation", 4, R$scenarios$v4_five_year$n_group_dep20 - 9, length(R$currency$dep20_new))
-write_out(v4, "eTable_replication_v4")
-R$replication <- v4
 
 write_json(R, file.path(OUT, "results.json"), auto_unbox = TRUE, digits = 8, pretty = TRUE, na = "null")
 obj <- list(R = R, s34 = s34, grp = grp, hs = hs, cors = cors, grid = grid, scen = scen, area_tot = area_tot, area_tot5 = area_tot5,
