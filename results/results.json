@@ -403,9 +403,9 @@
       "malawi_share": 25.76225471,
       "rho_spar": 0.03517628
     },
-    "v4_five_year": {
-      "scenario": "Version 4 rule: every amount divided by five",
-      "note": "Replicates the earlier draft",
+    "five_year_terms": {
+      "scenario": "Five-year term for every agreement (amount divided by five)",
+      "note": "Sensitivity analysis",
       "n_countries": 34,
       "median": 6.75843953,
       "q3": 16.42021486,
@@ -734,43 +734,5 @@
     "group_n_top_risk": 8,
     "group_top_risk": ["Cameroon", "Democratic Republic of the Congo", "Liberia", "Malawi", "Nigeria", "Sierra Leone", "South Sudan", "Uganda"],
     "group_n_high_class": 8
-  },
-  "replication": [
-    {
-      "metric": "Median pledge share (%)",
-      "v4_value": 6.76,
-      "v5_rule_v4": 6.75843953,
-      "v5_primary": 6.75843953
-    },
-    {
-      "metric": "Upper quartile (%)",
-      "v4_value": 16.42,
-      "v5_rule_v4": 16.42021486,
-      "v5_primary": 17.71900497
-    },
-    {
-      "metric": "Countries in screening group",
-      "v4_value": 9,
-      "v5_rule_v4": 9,
-      "v5_primary": 10
-    },
-    {
-      "metric": "Botswana pledge share (%)",
-      "v4_value": 8.33,
-      "v5_rule_v4": 8.32651862,
-      "v5_primary": 13.87753104
-    },
-    {
-      "metric": "South Sudan pledge share (%)",
-      "v4_value": 11.09,
-      "v5_rule_v4": 11.09158612,
-      "v5_primary": 18.48597686
-    },
-    {
-      "metric": "Countries added by 20% depreciation",
-      "v4_value": 4,
-      "v5_rule_v4": 4,
-      "v5_primary": 3
-    }
-  ]
+  }
 }
