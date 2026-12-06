@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 (6 December 2026)
+
+- The scenario that divides every amount by five is labelled "Five-year term for every agreement" and reported as a sensitivity analysis; the separate comparison table for that scenario is removed. Codebook descriptions and the workbook notes follow.
+- `data/paper_numbers.csv`: the phrase for P22 follows the final article wording. No number changes.
+
 ## 1.3.1 (4 December 2026)
 
 - `data/paper_numbers.csv`: the article phrases for P22, P42, P62, P63 and P66 follow the authors' final wording. No number changes.
