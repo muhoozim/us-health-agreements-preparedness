@@ -20,7 +20,7 @@ P18,Where do large commitments meet weaker preparedness?,the 2025 global average
 P19,Where do large commitments meet weaker preparedness?,Spearman's ρ=0.04,0.04,R$cor$pledge_spar$rho,2,
 P20,Where do large commitments meet weaker preparedness?,95% confidence interval -0.35,-0.35,R$cor$pledge_spar$lo,2,
 P21,Where do large commitments meet weaker preparedness?,to 0.40,0.4,R$cor$pledge_spar$hi,2,
-P22,Where do large commitments meet weaker preparedness?,Ten of the 12 countries with pledge shares of at least 10% also had preparedness scores below the global average,10,R$group$n,0,
+P22,Where do large commitments meet weaker preparedness?,Ten countries had pledge shares of at least 10% and preparedness scores below the global average,10,R$group$n,0,
 P23,Where do large commitments meet weaker preparedness?,approximately 462 million people,462,R$group$pop_m,0,
 P24,Where do large commitments meet weaker preparedness?,a 5% pledge-share threshold identifies 15 countries,15,"R$grid$n[R$grid$threshold == 5 & startsWith(R$grid$measure, 'SPAR')]",0,
 P25,Where do large commitments meet weaker preparedness?,a 20% threshold identifies five,5,"R$grid$n[R$grid$threshold == 20 & startsWith(R$grid$measure, 'SPAR')]",0,
