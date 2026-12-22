@@ -26,7 +26,7 @@
 
 ## 1.1.0 (3 December 2026)
 
-Accompanies the revised article ("BMJ_Analysis_manuscript Swahn edits Dec 3_MM").
+Accompanies the revised article.
 
 - Adds epidemic hazard from the INFORM Epidemic Risk Index 2020, version 0.4.1 (European Commission Joint Research Centre). `1_build_dataset.R` reads the workbook from `data/raw/inform/`, keeps the hazard-and-exposure dimension and its four components, and flags countries in the highest global quartile (6.2 or more across 191 countries; 7.65 or more for zoonoses across the 147 countries scored).
 - Figure 1 outlines the signatories with high epidemic hazard. Seven of the ten countries with large commitments and below-average preparedness are outlined; six are in the highest quartile for zoonoses.
@@ -39,7 +39,7 @@ Accompanies the revised article ("BMJ_Analysis_manuscript Swahn edits Dec 3_MM")
 
 ## 1.0.0 (24 November 2026)
 
-First public release, accompanying the article submitted to The BMJ (Analysis): "Fixed spending targets and outbreak preparedness in US bilateral health agreements".
+First public release, accompanying the article: "Fixed spending targets and outbreak preparedness in US bilateral health agreements".
 
 - One script (`run_all.R`) reproduces every estimate, table and figure from the analysis-ready data in `data/analysis/`; `--rebuild-data` first rebuilds that data from the original downloads.
 - `data/paper_numbers.csv` lists each number in the article with the result it comes from; the run checks all 57 computed numbers.
