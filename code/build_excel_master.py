@@ -77,7 +77,7 @@ def write_df(ws, df, start_row=1, widths=None, number_formats=None):
 ws = wb.active; ws.title = "README"
 lines = [
     ("Master dataset: US bilateral health agreements, domestic health spending, preparedness, debt and grants", TITLE),
-    ("Companion to: Muhoozi M, Swahn MH. Protecting global health security under US bilateral health agreements (BMJ Analysis). Release v1.3.2, 6 Dec 2026.", BODY),
+    ("Companion to: Muhoozi M, Swahn MH. Protecting global health security under US bilateral health agreements. Release v1.3.2, 6 Dec 2026.", BODY),
     ("", BODY),
     ("What this workbook is", BOLD),
     ("The analysis-ready master data, one row per country, assembled by code/1_build_dataset.R from the raw source files and the curated inputs in data/curated/. Values are exports, not formulas; the formula version of the main results is Analysis_workbook_v5.xlsx.", BODY),
