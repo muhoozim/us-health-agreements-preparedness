@@ -2,7 +2,7 @@
 
 Code and data for:
 
-> Muhoozi M, Swahn MH. Protecting global health security under US bilateral health agreements. *BMJ* (Analysis), submitted 2026.
+> Muhoozi M, Swahn MH. Protecting global health security under US bilateral health agreements.
 
 Release **v1.3.2** (6 December 2026). Everything here uses public data. Changes since v1.0.0 are listed in `CHANGELOG.md`.
 
