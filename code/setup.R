@@ -1,7 +1,7 @@
 # =============================================================================
 # setup.R
 # Project : Protecting global health security under US bilateral health
-#           agreements (BMJ Analysis)
+#           agreements
 # Purpose : Paths, packages, constants and helper functions shared by every
 #           script. Sourced by run_all.R; not meant to be run alone.
 # Authors : Michael Muhoozi, Monica H Swahn (VCU School of Public Health)
